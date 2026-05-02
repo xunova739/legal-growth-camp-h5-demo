@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "story_id",
+    "status",
+    "summary",
+    "source_result_ids",
+    "open_items",
+    "stale_items",
+    "duplicate_items",
+    "conflicts",
+    "hard_blocker",
+    "blocking_reason"
+  ],
+  "properties": {
+    "story_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "clear", "needs_recheck"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "source_result_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/aggregated_item"
+      }
+    },
+    "stale_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/aggregated_item"
+      }
+    },
+    "duplicate_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/aggregated_item"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "summary", "source_result_ids", "recommended_action"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "source_result_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recommended_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hard_blocker": {
+      "type": "boolean"
+    },
+    "blocking_reason": {
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "aggregated_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "severity",
+        "file",
+        "line",
+        "problem",
+        "evidence",
+        "fix_direction",
+        "acceptance_check",
+        "source_result_ids",
+        "aggregation_reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "file": {
+          "type": ["string", "null"]
+        },
+        "line": {
+          "type": ["integer", "null"]
+        },
+        "problem": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "fix_direction": {
+          "type": "string"
+        },
+        "acceptance_check": {
+          "type": "string"
+        },
+        "source_result_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aggregation_reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

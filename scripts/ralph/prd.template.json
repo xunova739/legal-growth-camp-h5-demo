@@ -1,0 +1,22 @@
+{
+  "project": "项目名称",
+  "branchName": "ralph/feature-branch-name",
+  "description": "本轮自动化开发目标说明",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "第一个用户故事标题",
+      "description": "作为某类用户，我需要某个能力，以便获得某个价值。",
+      "acceptanceCriteria": [
+        "验收标准 1",
+        "验收标准 2",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    }
+  ]
+}

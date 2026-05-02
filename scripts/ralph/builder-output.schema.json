@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "summary",
+    "files_changed",
+    "checks_ran",
+    "future_learning",
+    "blocking_reason"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["done", "blocked"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checks_ran": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "future_learning": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocking_reason": {
+      "type": ["string", "null"]
+    }
+  }
+}

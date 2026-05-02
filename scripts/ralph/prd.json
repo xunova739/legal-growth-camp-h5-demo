@@ -1,0 +1,440 @@
+{
+  "project": "legal-growth-camp-h5-demo-completion",
+  "branchName": "ralph/legal-growth-camp-h5-demo-completion",
+  "description": "将现有法治成长营 H5 Demo 从一级展示页补齐为一期可演示版本：保留 5 项底部导航、老师入口占位、题卡前置页和答题主流程；删除家长入口；不做真实后端、不做微信授权登录、不做 App、不做角色移动和寻宝游戏，仅用 Mock 数据、服务层和本地持久化跑通年龄段、课程、题卡、解析、勋章、装扮入口与结果反馈。",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "定义一期内容与素材字段数据合同",
+      "description": "As a frontend developer, I want stable TypeScript schemas for age segments, themes, courses, questions, assets, IP slots, rewards, badges, outfits, and progress so that later mock data or backend adapters can share the same contract.",
+      "acceptanceCriteria": [
+        "Update src/lib/mock-data.ts or new src/lib/content-types.ts with explicit exported types for AgeGroup, Theme, Course, Question, QuestionOption, PromptConfig, IpSlotConfig, RewardConfig, Badge, Outfit, and ReviewStatus",
+        "Question type includes stem, scenario, four options, answer, explanation, riskTip, legalTip, blueIpText, pinkIpText, imagePrompt, backgroundPrompt, negativePrompt, style, assetBinding, ipSlots, reviewStatus, score, and rewardId",
+        "Course type includes ageGroup, themeId, title, subtitle, durationMinutes, difficulty, learningGoals, scenarioIntro, knowledgeCards, legalTip, tags, quizConfig, and relatedCourseIds",
+        "Do not introduce a real backend dependency; all contracts must work with local mock data first",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-002",
+      "title": "填充小学生两主题题库",
+      "description": "As a learner in primary school, I want concrete and gentle legal learning content so that I can understand campus and online safety through simple scenarios.",
+      "acceptanceCriteria": [
+        "Mock data contains at least 2 primary themes: campus safety and online safety or help-seeking safety",
+        "Each primary theme contains at least 1 course and at least 3 single-choice questions",
+        "Every primary question has exactly 4 options, 1 answer, short age-appropriate wording, explanation, riskTip, legalTip, blueIpText, pinkIpText, imagePrompt, backgroundPrompt, negativePrompt, ipSlots, and rewardId",
+        "Question prompts use warm cartoon wording and forbid real child photos, gore, horror, brands, and adultized styling",
+        "No primary option text sends learners to a parent-only product entry; trusted adult language may mention teacher, family, police, or trusted adult as help channels",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-003",
+      "title": "填充初中生两主题题库",
+      "description": "As a junior learner, I want scenario-based legal questions about school conflict, online social behavior, and privacy so that I can judge safer choices in peer situations.",
+      "acceptanceCriteria": [
+        "Mock data contains at least 2 junior themes such as anti-bullying, online social behavior, privacy protection, or minors protection",
+        "Each junior theme contains at least 1 course and at least 3 single-choice questions",
+        "Every junior question has exactly 4 options, 1 answer, scenario, explanation, riskTip, legalTip, blueIpText, pinkIpText, imagePrompt, backgroundPrompt, negativePrompt, ipSlots, and rewardId",
+        "Content avoids graphic bullying details and focuses on preserving evidence, asking teachers for help, protecting privacy, and refusing harmful online behavior",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-004",
+      "title": "填充高中生两主题题库",
+      "description": "As a senior high learner, I want case-style legal questions about part-time jobs, personal information, and consumer rights so that I can make better risk judgments before entering society.",
+      "acceptanceCriteria": [
+        "Mock data contains at least 2 senior themes such as part-time risk, personal information, consumer rights, or campus rules",
+        "Each senior theme contains at least 1 course and at least 3 single-choice questions",
+        "Every senior question has exactly 4 options, 1 answer, scenario, explanation, riskTip, legalTip, blueIpText, pinkIpText, imagePrompt, backgroundPrompt, negativePrompt, ipSlots, and rewardId",
+        "Content includes evidence preservation, contract or agreement review, refund or complaint channels, and refusal of deposit or rebate traps where appropriate",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-005",
+      "title": "填充大学生两主题题库",
+      "description": "As a college learner, I want realistic legal questions about scams, contracts, rentals, jobs, online infringement, and consumption so that I can identify common social risks.",
+      "acceptanceCriteria": [
+        "Mock data contains at least 2 college themes such as anti-fraud, contract and rental, part-time work, online infringement, or consumer rights",
+        "Each college theme contains at least 1 course and at least 3 single-choice questions",
+        "Every college question has exactly 4 options, 1 answer, scenario, explanation, riskTip, legalTip, blueIpText, pinkIpText, imagePrompt, backgroundPrompt, negativePrompt, ipSlots, and rewardId",
+        "Content includes practical risk handling such as checking contract terms, avoiding deposits and刷单, preserving evidence, using official channels, and seeking lawful help",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-006",
+      "title": "建立数据适配层和内容服务",
+      "description": "As a developer, I want a content adapter layer over mock data so that future backend APIs can replace local data without rewriting pages.",
+      "acceptanceCriteria": [
+        "Create a data adapter module under src/lib that exposes getAgeSegments, getThemesByAge, getCoursesByAge, getCourseById, getQuestionsByCourseId, getQuizConfig, getBadges, and getOutfits",
+        "Page components import content through the service or adapter instead of reading raw arrays directly where the page needs filtering or lookup",
+        "The adapter returns stable empty results for missing optional data and throws or returns notFound only at route loader boundaries",
+        "The adapter file includes no network calls and no backend URL",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-007",
+      "title": "扩展本地进度服务",
+      "description": "As a learner, I want age-segment-specific local progress so that switching between primary, junior, senior, and college keeps each segment's courses, answers, badges, and rewards independent.",
+      "acceptanceCriteria": [
+        "Extend src/lib/storage.ts or add src/lib/progress-service.ts with localStorage models for selected age, course progress, quiz attempts, answer records, favorites, earned badges, unlocked outfits, points, streak, and certificate progress",
+        "Progress data is keyed by ageGroup so primary, junior, senior, and college progress do not overwrite each other",
+        "The service exposes saveQuizAttempt, getLatestAttempt, getCourseProgress, toggleQuestionFavorite, awardRewards, getEarnedBadges, and resetDemoData or equivalent helpers",
+        "Existing profile data migrates safely when old fzcyy.profile.v1 exists",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-008",
+      "title": "修正欢迎页身份入口",
+      "description": "As a first-time learner, I want to choose one of four learner age segments while seeing only the retained teacher placeholder so that the product does not imply a parent role in phase one.",
+      "acceptanceCriteria": [
+        "The /welcome page displays four age cards: 小学生, 初中生, 高中生, 大学生",
+        "The /welcome page displays 老师入口 as a disabled or soon placeholder",
+        "The /welcome page does not display 家长入口 or 老师/家长入口 text anywhere",
+        "Selecting an age and confirming saves nickname and age to localStorage and navigates to /home",
+        "Use agent-browser to open /welcome, select 初中生, confirm, and observe /home with the selected age reflected in the displayed content or later filtering",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-009",
+      "title": "首页改为年龄段驱动",
+      "description": "As a returning learner, I want the home page to show content for my selected age segment so that continuing learning, recommendations, and task cards match my identity.",
+      "acceptanceCriteria": [
+        "The /home page reads current profile age from the progress/profile service",
+        "Recommended courses on /home are filtered by current ageGroup",
+        "Continue learning opens the latest in-progress course for the current ageGroup, or the first recommended course if there is no progress",
+        "Today task, growth stats, badge count, and certificate progress are read from local progress data instead of fixed numbers where progress service provides values",
+        "Use agent-browser to set profile age to 大学生, open /home, and confirm primary-only courses are not shown in the recommendation list",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-010",
+      "title": "学习页补齐分类过滤和课程状态",
+      "description": "As a learner, I want the study page to list themes and courses for my age segment with clear progress states so that I can choose the right course without seeing unrelated content.",
+      "acceptanceCriteria": [
+        "The /study page lists only themes and courses for the current ageGroup by default",
+        "Theme/category controls filter courses without requiring a page reload",
+        "Each course card shows title, subtitle, ageGroup label or theme label, duration, progress percentage, status text, and whether a quiz exists",
+        "Course states include 未开始, 学习中, 已完成, and 即将上线 for courses without questions",
+        "Use agent-browser to open /study after selecting 小学生 and confirm at least two primary themes are visible and college-only courses are not visible",
+        "Typecheck passes"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-011",
+      "title": "课程详情页改为结构化内容",
+      "description": "As a learner, I want a course detail page with learning goals, scenario intro, knowledge cards, legal tips, rewards, and related courses so that I understand the lesson before taking the quiz.",
+      "acceptanceCriteria": [
+        "The /study/$courseId page renders learningGoals from course data as 2-3 bullet points",
+        "The page renders scenarioIntro title, description, and image or image prompt placeholder from course data",
+        "The page renders 3-4 knowledgeCards, legalTip, gain tags, reward preview, and related courses from course data",
+        "The start button navigates to the quiz intro route instead of directly entering /quiz/$courseId",
+        "The page has a clear unavailable state when the course has no questions",
+        "Use agent-browser to open a primary course detail and confirm 学习目标, 情景导入, 知识讲解, 法律小贴士, 本课收获, and 开始小测 are visible",
+        "Typecheck passes"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-012",
+      "title": "新增小测开始页",
+      "description": "As a learner, I want a quiz intro page before answering so that I can see question count, estimated time, rules, rewards, and encouragement before starting.",
+      "acceptanceCriteria": [
+        "Create a TanStack route for /quiz/$courseId/intro or an equivalent route agreed by existing router conventions",
+        "The quiz intro page displays course title, theme, question count from questions.length or quizConfig.questionCount, estimated minutes, reward preview, quiz rules, knowledge tags, and IP encouragement text",
+        "The page has 返回课程 and 开始答题 actions",
+        "Starting from the intro page navigates to /quiz/$courseId and does not lose the selected ageGroup",
+        "The page does not hardcode 3, 5, or 10 as universal question count; it reads from data",
+        "Use agent-browser to open /study/$courseId, click 开始小测, and confirm the intro page appears before answering starts",
+        "Typecheck passes"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-013",
+      "title": "答题页补齐题卡字段展示",
+      "description": "As a learner, I want the quiz card to show the full legal question experience with scene image placeholders, IP guidance, options, explanation, risk reminders, and legal tips.",
+      "acceptanceCriteria": [
+        "The /quiz/$courseId page displays progress, timer, submit action, IP hint, score, streak, question type, stem, scenario, main image or imagePrompt placeholder, and four options",
+        "Before answering, the page shows hint or blueIpText/pinkIpText from question data",
+        "After answering, the page shows correct or incorrect state, correct answer, explanation, riskTip, legalTip, and reward feedback when available",
+        "Option visual state distinguishes selected wrong answer from correct answer",
+        "Question count and progress are derived from the loaded question array, not hardcoded text",
+        "Use agent-browser to answer one question and confirm explanation, risk reminder, and legal tip are visible after selection",
+        "Typecheck passes"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-014",
+      "title": "保存答题过程和交卷结果",
+      "description": "As a learner, I want my quiz attempt to be saved locally so that the result page, growth page, badges, and retry review can use real answer data instead of URL-only numbers.",
+      "acceptanceCriteria": [
+        "Submitting a quiz saves an attempt record with courseId, ageGroup, startedAt, submittedAt, elapsedSeconds, totalQuestions, correctCount, answers, earnedPoints, earnedBadgeIds, and reviewQuestionIds",
+        "The result route reads the latest attempt from local progress storage when available instead of relying only on URL search parameters",
+        "Refreshing the result page keeps the same attempt summary visible",
+        "Answering no questions and pressing submit produces a valid result with correctCount 0 and no runtime error",
+        "Use agent-browser to complete a quiz, refresh the result page, and confirm score, question count, and earned reward remain visible",
+        "Typecheck passes"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-015",
+      "title": "结果页补齐奖励和复习入口",
+      "description": "As a learner, I want the result page to summarize my performance and next actions so that I know what I earned and what to review.",
+      "acceptanceCriteria": [
+        "The /quiz/$courseId/result page displays total question count, elapsed time, correct rate, earned points, correct question count, review question count, streak, badge progress, and certificate progress from the saved attempt",
+        "The result page displays 本次收获 cards for points, badge progress, and certificate progress",
+        "The page has 返回课程 and 继续学习 or 查看结果 actions with working navigation",
+        "If there are wrong questions, the page displays a 待复习 count and a visible entry point label even if detailed review page is not implemented yet",
+        "Use agent-browser to submit a quiz with at least one wrong answer and confirm 待复习 count is greater than 0",
+        "Typecheck passes"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-016",
+      "title": "勋章和成长页接入本地奖励",
+      "description": "As a learner, I want the growth page to show earned badges and Qinhuangdao-inspired cultural rewards so that the legal learning journey has visible collection progress.",
+      "acceptanceCriteria": [
+        "Badge data includes Qinhuangdao or coastal cultural creative names such as 山海关守护章, 灯塔之光, 海岸卫士, 贝壳收藏, 法治小达人, or equivalent product-safe names",
+        "Award logic unlocks badges based on course completion, theme completion, correct rate, or accumulated points",
+        "The /growth page reads earned badge IDs, points, study days, certificate progress, and stage progress from local progress data",
+        "Locked badges and unlocked badges have visibly different states",
+        "Use agent-browser to complete a quiz that awards a badge, open /growth, and confirm the earned badge count or badge state changes",
+        "Typecheck passes"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-017",
+      "title": "补齐装扮入口和装扮占位页",
+      "description": "As a learner, I want a role outfit entry with unlock states so that the phase-one demo preserves the badge-dressing extension without implementing complex animation.",
+      "acceptanceCriteria": [
+        "Add an outfit or decoration entry from /growth or /profile using existing visual style",
+        "Create an outfit display route or modal that shows blue and pink IP outfit placeholders, unlocked states, locked states, and unlock conditions",
+        "Outfit data is read from mock data and local progress service, not hardcoded inside the page component",
+        "The outfit page or modal contains no role movement, joystick, jump, dash, map exploration, or complex game controls",
+        "Use agent-browser to open the outfit entry and confirm at least one unlocked and one locked outfit state is visible",
+        "Typecheck passes"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-018",
+      "title": "挑战页限定为答题挑战",
+      "description": "As a learner, I want challenge entries that focus on quizzes while treasure hunt remains a future phase banner so that phase one does not imply an unavailable movement game.",
+      "acceptanceCriteria": [
+        "The /challenge page keeps five-tab navigation and displays answer-based challenge entries such as 每日一题, 限时小测, 单人闯关, and 热门挑战",
+        "寻宝挑战 is shown only as 二期敬请期待 or future banner and is not clickable into a movement game",
+        "No visible challenge UI contains joystick, jump, sprint, role movement, 3D map, key collection gameplay, or real-time action buttons",
+        "Challenge quiz links navigate to existing quiz intro or quiz routes and use actual course/question counts from data",
+        "Use agent-browser to open /challenge and confirm 寻宝挑战 shows an upcoming state while a quiz challenge can enter the quiz flow",
+        "Typecheck passes"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-019",
+      "title": "我的页补齐学习数据和设置入口",
+      "description": "As a learner, I want the profile page to show my current identity, learning records, certificates, badges, favorites, and settings so that the demo feels like a complete student account experience.",
+      "acceptanceCriteria": [
+        "The /profile page displays nickname, level, current ageGroup, points, study days, completed courses, completed quizzes, average accuracy, certificate progress, and badge count from local progress data",
+        "The page includes entries for 我的证书, 我的徽章, 收藏课程, 学习记录, 错题本, 成长手册, 帮助与设置, and 老师入口 if retained as soon placeholder",
+        "The /profile page does not display 家长入口 or parent role wording",
+        "Changing ageGroup through settings or available profile control updates current age and preserves other age segments' progress separately",
+        "Use agent-browser to open /profile and confirm no 家长入口 text appears and current ageGroup is visible",
+        "Typecheck passes"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-020",
+      "title": "补齐空态、加载态和异常态",
+      "description": "As a learner, I want clear fallback states when content is unavailable so that the demo does not crash when a course, quiz, badge, or progress record is missing.",
+      "acceptanceCriteria": [
+        "Course detail, quiz intro, quiz page, result page, growth page, and profile page each have a visible empty or unavailable state for missing data",
+        "Missing question images or asset IDs render prompt placeholders or neutral scene placeholders instead of broken images",
+        "Invalid courseId routes show a return action to /study",
+        "Corrupted localStorage progress is caught and reset or ignored without a white screen",
+        "Use agent-browser to open an invalid /study/not-exist route and confirm a friendly unavailable message and return link are visible",
+        "Typecheck passes"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-021",
+      "title": "统一五项底部导航和页面跳转",
+      "description": "As a learner, I want consistent bottom navigation across primary pages so that I can move between Home, Study, Challenge, Growth, and Profile without losing context.",
+      "acceptanceCriteria": [
+        "TabBar contains exactly five visible items: 首页, 学习, 挑战, 成长, 我的",
+        "挑战 is visually distinguishable as the middle item if the existing design supports center emphasis",
+        "Primary routes /home, /study, /challenge, /growth, and /profile all render the same TabBar",
+        "Secondary routes such as course detail, quiz intro, quiz page, and result page hide the TabBar or use a focused top navigation according to current pattern",
+        "Use agent-browser to visit each primary route and confirm the five tab labels are visible in the same order",
+        "Typecheck passes"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-022",
+      "title": "补齐一期端到端演示闭环",
+      "description": "As a product reviewer, I want one complete phase-one golden path so that the H5 demo can be shown without backend, App, WeChat login, parent role, or treasure game dependencies.",
+      "acceptanceCriteria": [
+        "Starting from empty localStorage, the user can open /welcome, enter a nickname, select an age segment, and reach /home",
+        "From /home the user can open an age-appropriate course, view course detail, enter quiz intro, start answering, answer all questions, submit, and reach result page",
+        "After result page, earned points or badge progress is reflected on /growth and /profile without refreshing backend data",
+        "Switching to another age segment shows a different course list and does not erase the first segment's saved quiz attempt",
+        "The golden path contains no visible 家长入口, no WeChat authorization requirement, no App-only instruction, and no movement-game control",
+        "Use agent-browser to run the full golden path on desktop mobile viewport and verify all listed assertions",
+        "Typecheck passes"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-023",
+      "title": "对齐一期视觉设计规范",
+      "description": "As a product reviewer, I want the phase-one demo to follow the legal growth camp visual brief so that the experience matches the Qinhuangdao coastal cultural creative direction instead of looking like a generic quiz app.",
+      "acceptanceCriteria": [
+        "Use docs/design/phase-1-visual-design-brief.md as the visual implementation reference",
+        "Primary pages use the coastal blue, deep blue, pink, gold, green, white, and neutral gray palette defined in the visual brief or existing equivalent CSS tokens",
+        "Welcome, home, study, challenge, growth, and profile pages include coastal or Qinhuangdao-inspired visual elements through existing assets, image placeholders, icons, or background treatments",
+        "Blue and pink IP assets are visible on major pages and their placement follows the IP proportion guidance: large on entry/home/challenge, smaller on content/quiz/result states",
+        "Mobile viewport around 390px wide shows no overlapping text, no clipped primary buttons, and no unreadable question or option text",
+        "No page displays 家长入口, role movement controls, joystick, jump, sprint, or 3D treasure-game controls",
+        "Use agent-browser screenshots for /welcome, /home, /study, /study/$courseId, /quiz/$courseId/intro if present, /quiz/$courseId, /quiz/$courseId/result, /challenge, /growth, and /profile to verify the visual assertions",
+        "Typecheck passes"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    },
+    {
+      "id": "US-024",
+      "title": "补齐演示运行与验收说明",
+      "description": "As a handoff reviewer, I want clear local demo instructions and acceptance evidence so that another developer or reviewer can run the H5 demo and verify phase-one scope without asking follow-up questions.",
+      "acceptanceCriteria": [
+        "Add or update a project README or docs/product/phase-1-demo-handoff.md with install, dev server, build, and preview commands based on package.json",
+        "The handoff doc lists the phase-one included scope: age selection, five-tab navigation, home, study, course detail, quiz intro, quiz card, result, badges, outfit entry, teacher placeholder, local mock data, and local progress",
+        "The handoff doc lists the phase-one excluded scope: real backend, WeChat authorization login, App build, parent role, teacher backend, school permissions, AI image API, role movement, and treasure gameplay",
+        "The handoff doc includes at least one golden-path route checklist from empty localStorage through quiz result and growth/profile verification",
+        "The handoff doc explains how to reset demo data using the implemented reset helper or browser localStorage clearing",
+        "Running npm run build after dependencies are installed completes successfully",
+        "Typecheck passes"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": "",
+      "retryCount": 0,
+      "blocked": false
+    }
+  ]
+}

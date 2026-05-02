@@ -1,0 +1,6 @@
+# Ralph 进度日志
+
+## Codebase Patterns
+
+---
+
