@@ -46,11 +46,12 @@ def _int_env(name: str, default: int) -> int:
 # 配置
 MAX_ITERATIONS = 50
 MAX_STORY_ATTEMPTS = 5
-TIMEOUT_SECONDS = 15 * 60
-DEFAULT_RATE_LIMIT_WAIT_SECONDS = _int_env("RALPH_RATE_LIMIT_WAIT_SECONDS", 20 * 60)
+TIMEOUT_SECONDS = _int_env("RALPH_TIMEOUT_SECONDS", 10 * 60)
+DEFAULT_RATE_LIMIT_WAIT_SECONDS = _int_env("RALPH_RATE_LIMIT_WAIT_SECONDS", 5 * 60)
 DEFAULT_TRANSIENT_VALIDATOR_WAIT_SECONDS = _int_env("RALPH_TRANSIENT_VALIDATOR_WAIT_SECONDS", 30)
 WATCH_IDLE_SECONDS = _int_env("RALPH_WATCH_IDLE_SECONDS", 5)
 MAX_RATE_LIMIT_WAITS = _int_env("RALPH_MAX_RATE_LIMIT_WAITS", 24)
+ASYNC_REVIEW_WORKERS = max(1, _int_env("RALPH_ASYNC_REVIEW_WORKERS", 2))
 CODEX_REVIEW_MODEL = os.environ.get("RALPH_CODEX_REVIEW_MODEL", "gpt-5.5")
 CODEX_REVIEW_REASONING = os.environ.get("RALPH_CODEX_REVIEW_REASONING", "xhigh")
 REVIEW_AGGREGATOR_AGENT = os.environ.get("RALPH_REVIEW_AGGREGATOR_AGENT", "codex").lower()
@@ -205,9 +206,11 @@ LOW_SIGNAL_BLOCK_MARKERS = (
     "validator 被阻塞，但未返回明确摘要",
     "被阻塞，但未返回明确摘要",
     "intermediate progress update, not final verdict",
+    "interim status only",
     "starting validation",
     "source review has already found",
     "running the required automated checks next",
+    "placeholder",
 )
 HARD_BLOCKING_CATEGORIES = {
     "environment_unavailable",
@@ -4264,87 +4267,84 @@ def main():
     dashboard.start(max_iterations=MAX_ITERATIONS)
 
     review_executor = (
-        concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        concurrent.futures.ThreadPoolExecutor(max_workers=ASYNC_REVIEW_WORKERS)
         if async_validator
         else None
     )
-    active_review: Optional[dict] = None
+    active_reviews: list[dict] = []
     pending_review_deliveries: list[dict] = load_async_review_deliveries()
     iteration = 0
 
     def poll_active_async_review() -> None:
-        nonlocal active_review
-        if active_review is None:
+        if not active_reviews:
             return
-        future = active_review["future"]
-        if not future.done():
-            return
+        for active_review in list(active_reviews):
+            future = active_review["future"]
+            if not future.done():
+                continue
 
-        delivery = active_review["delivery"]
-        story_id = delivery["story"]["id"]
-        print(f"[AsyncReview] Codex 审核完成: {story_id}")
-        try:
-            outcome = future.result()
-        except Exception as exc:
-            outcome = {
-                "status": "completed",
-                "validator_result": {
-                    "status": "retry",
-                    "summary": f"Async Codex review future failed: {exc}",
-                    "blocking_reason": str(exc),
-                    "checks": [],
-                    "review_items": [],
-                    "fix_hints": ["Inspect Ralph async review logs and retry this story."],
-                },
-            }
+            active_reviews.remove(active_review)
+            delivery = active_review["delivery"]
+            story_id = delivery["story"]["id"]
+            print(f"[AsyncReview] Codex 审核完成: {story_id}")
+            try:
+                outcome = future.result()
+            except Exception as exc:
+                outcome = {
+                    "status": "completed",
+                    "validator_result": {
+                        "status": "retry",
+                        "summary": f"Async Codex review future failed: {exc}",
+                        "blocking_reason": str(exc),
+                        "checks": [],
+                        "review_items": [],
+                        "fix_hints": ["Inspect Ralph async review logs and retry this story."],
+                    },
+                }
 
-        active_review = None
-        prd_for_result = load_prd()
-        if outcome.get("status") == "rate_limited":
-            apply_async_validation_result(prd_for_result, delivery, outcome)
-            pending_review_deliveries[:] = load_async_review_deliveries()
-            return
+            prd_for_result = load_prd()
+            if outcome.get("status") == "rate_limited":
+                apply_async_validation_result(prd_for_result, delivery, outcome)
+                pending_review_deliveries[:] = load_async_review_deliveries()
+                continue
 
-        if outcome.get("status") == "validator_deferred":
-            apply_async_validation_result(prd_for_result, delivery, outcome)
-            pending_review_deliveries[:] = load_async_review_deliveries()
-            return
+            if outcome.get("status") == "validator_deferred":
+                apply_async_validation_result(prd_for_result, delivery, outcome)
+                pending_review_deliveries[:] = load_async_review_deliveries()
+                continue
 
-        if not apply_async_validation_result(prd_for_result, delivery, outcome):
-            sys.exit(1)
+            if not apply_async_validation_result(prd_for_result, delivery, outcome):
+                sys.exit(1)
 
     def start_next_async_review_if_ready() -> None:
-        nonlocal active_review
-        if not async_validator or review_executor is None or active_review is not None:
+        if not async_validator or review_executor is None:
             return
-        if not pending_review_deliveries:
-            return
+        while pending_review_deliveries and len(active_reviews) < ASYNC_REVIEW_WORKERS:
+            now = time.time()
+            ready_index = None
+            for index, delivery in enumerate(pending_review_deliveries):
+                if float(delivery.get("ready_at") or 0) <= now:
+                    ready_index = index
+                    break
+            if ready_index is None:
+                return
 
-        now = time.time()
-        ready_index = None
-        for index, delivery in enumerate(pending_review_deliveries):
-            if float(delivery.get("ready_at") or 0) <= now:
-                ready_index = index
-                break
-        if ready_index is None:
-            return
-
-        delivery = pending_review_deliveries.pop(ready_index)
-        current_prd = load_prd()
-        current_story = next(
-            (item for item in current_prd.get("userStories", []) if item.get("id") == delivery.get("story", {}).get("id")),
-            None,
-        )
-        if current_story and current_story.get("passes") and not current_story.get("pendingCodexReview"):
-            remove_pending_delivery(delivery)
-            return
-        active_review = start_async_review(
-            review_executor,
-            delivery,
-            args.timeout,
-            args.codex_review_model,
-            args.codex_review_reasoning,
-        )
+            delivery = pending_review_deliveries.pop(ready_index)
+            current_prd = load_prd()
+            current_story = next(
+                (item for item in current_prd.get("userStories", []) if item.get("id") == delivery.get("story", {}).get("id")),
+                None,
+            )
+            if current_story and current_story.get("passes") and not current_story.get("pendingCodexReview"):
+                remove_pending_delivery(delivery)
+                continue
+            active_reviews.append(start_async_review(
+                review_executor,
+                delivery,
+                args.timeout,
+                args.codex_review_model,
+                args.codex_review_reasoning,
+            ))
 
     def pop_next_ready_delivery() -> Optional[dict]:
         wait_if_paused()
@@ -4461,7 +4461,7 @@ def main():
                     continue
 
             recheck_story = None
-            if validator_agent == "codex" and (not async_validator or active_review is None):
+            if validator_agent == "codex" and (not async_validator or not active_reviews):
                 recheck_story = (
                     select_pending_codex_recheck(prd)
                 )
@@ -4485,7 +4485,7 @@ def main():
             story = select_next_story(prd)
             if story is None:
                 if async_validator and (
-                    active_review is not None
+                    active_reviews
                     or pending_review_deliveries
                     or has_pending_codex_review(prd)
                 ):

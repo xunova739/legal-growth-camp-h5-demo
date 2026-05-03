@@ -1,4 +1,4 @@
-import type { AgeGroup } from "./mock-data";
+import type { AgeGroup } from "./content-types";
 
 const KEY = "fzcyy.profile.v1";
 

@@ -294,6 +294,20 @@ def _write_experience_pointer(workspace_root: Path) -> None:
     )
 
 
+def _sync_agent_surfaces(source_root: Path, workspace_root: Path) -> None:
+    """Ensure project-local agent instructions survive workspace creation."""
+    for relative in ("AGENTS.md", ".codex"):
+        source_path = source_root / relative
+        target_path = workspace_root / relative
+        if not source_path.exists() or target_path.exists():
+            continue
+        if source_path.is_dir():
+            shutil.copytree(source_path, target_path, ignore=_copy_ignore)
+        else:
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_path, target_path)
+
+
 def create_run(name: str | None = None, source_root: str | None = None, workspace_root: str | None = None) -> dict:
     source = Path(source_root).expanduser().resolve() if source_root else PROJECT_ROOT
     if not source.exists() or not source.is_dir():
@@ -308,6 +322,7 @@ def create_run(name: str | None = None, source_root: str | None = None, workspac
 
     workspace.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source, workspace, ignore=_copy_ignore)
+    _sync_agent_surfaces(source, workspace)
     _write_experience_pointer(workspace)
 
     run = {

@@ -1,0 +1,140 @@
+- generic [ref=e190]:
+  - banner [ref=e191]:
+    - heading "普法学习" [level=1] [ref=e192]
+    - paragraph [ref=e193]: 小学生精选课程，跟着小秦小漫一起学
+    - generic [ref=e194]:
+      - img [ref=e195]
+      - generic [ref=e198]: 搜索课程，例如 校园安全
+  - generic [ref=e200]:
+    - button "全部" [ref=e201]
+    - button "校园安全" [ref=e202]
+    - button "网络安全" [ref=e203]
+    - button "日常安全" [ref=e204]
+  - generic [ref=e205]:
+    - link "🛡️ 校园安全 热门 未成年人保护法 校园安全 5 题 15 分钟 未开始 小测 入门" [ref=e206] [cursor=pointer]:
+      - /url: /study/school-safety
+      - generic [ref=e207]:
+        - generic [ref=e208]: 🛡️
+        - generic [ref=e209]:
+          - generic [ref=e210]:
+            - heading "校园安全" [level=3] [ref=e211]
+            - generic [ref=e212]: 热门
+          - paragraph [ref=e213]: 未成年人保护法
+          - generic [ref=e214]:
+            - generic [ref=e215]: 校园安全
+            - generic [ref=e216]:
+              - img [ref=e217]
+              - text: 5 题
+            - generic [ref=e219]:
+              - img [ref=e220]
+              - text: 15 分钟
+          - generic [ref=e223]:
+            - generic [ref=e225]:
+              - img [ref=e226]
+              - generic [ref=e228]: 未开始
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - img [ref=e231]
+                - text: 小测
+              - generic [ref=e237]: 入门
+    - link "💪 反对欺凌 推荐 做勇敢的小卫士 校园安全 4 题 12 分钟 未开始 小测 入门" [ref=e238] [cursor=pointer]:
+      - /url: /study/anti-bully
+      - generic [ref=e239]:
+        - generic [ref=e240]: 💪
+        - generic [ref=e241]:
+          - generic [ref=e242]:
+            - heading "反对欺凌" [level=3] [ref=e243]
+            - generic [ref=e244]: 推荐
+          - paragraph [ref=e245]: 做勇敢的小卫士
+          - generic [ref=e246]:
+            - generic [ref=e247]: 校园安全
+            - generic [ref=e248]:
+              - img [ref=e249]
+              - text: 4 题
+            - generic [ref=e251]:
+              - img [ref=e252]
+              - text: 12 分钟
+          - generic [ref=e255]:
+            - generic [ref=e257]:
+              - img [ref=e258]
+              - generic [ref=e260]: 未开始
+            - generic [ref=e261]:
+              - generic [ref=e262]:
+                - img [ref=e263]
+                - text: 小测
+              - generic [ref=e269]: 入门
+    - link "🌐 网络安全 新课 文明上网小达人 网络安全 6 题 18 分钟 未开始 小测 进阶" [ref=e270] [cursor=pointer]:
+      - /url: /study/internet
+      - generic [ref=e271]:
+        - generic [ref=e272]: 🌐
+        - generic [ref=e273]:
+          - generic [ref=e274]:
+            - heading "网络安全" [level=3] [ref=e275]
+            - generic [ref=e276]: 新课
+          - paragraph [ref=e277]: 文明上网小达人
+          - generic [ref=e278]:
+            - generic [ref=e279]: 网络安全
+            - generic [ref=e280]:
+              - img [ref=e281]
+              - text: 6 题
+            - generic [ref=e283]:
+              - img [ref=e284]
+              - text: 18 分钟
+          - generic [ref=e287]:
+            - generic [ref=e289]:
+              - img [ref=e290]
+              - generic [ref=e292]: 未开始
+            - generic [ref=e293]:
+              - generic [ref=e294]:
+                - img [ref=e295]
+                - text: 小测
+              - generic [ref=e301]: 进阶
+    - link "🚦 交通法规 出行 安全出行每一天 日常安全 3 题 10 分钟 即将上线 入门" [ref=e302] [cursor=pointer]:
+      - /url: /study/traffic
+      - generic [ref=e303]:
+        - generic [ref=e304]: 🚦
+        - generic [ref=e305]:
+          - generic [ref=e306]:
+            - heading "交通法规" [level=3] [ref=e307]
+            - generic [ref=e308]: 出行
+          - paragraph [ref=e309]: 安全出行每一天
+          - generic [ref=e310]:
+            - generic [ref=e311]: 日常安全
+            - generic [ref=e312]:
+              - img [ref=e313]
+              - text: 3 题
+            - generic [ref=e315]:
+              - img [ref=e316]
+              - text: 10 分钟
+          - generic [ref=e319]:
+            - generic [ref=e321]:
+              - img [ref=e322]
+              - generic [ref=e325]: 即将上线
+            - generic [ref=e327]: 入门
+  - navigation [ref=e328]:
+    - list [ref=e329]:
+      - listitem [ref=e330]:
+        - link "首页" [ref=e331] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e332]
+          - generic [ref=e335]: 首页
+      - listitem [ref=e336]:
+        - link "学习" [ref=e337] [cursor=pointer]:
+          - /url: /study
+          - img [ref=e338]
+          - generic [ref=e340]: 学习
+      - listitem [ref=e341]:
+        - link "挑战" [ref=e342] [cursor=pointer]:
+          - /url: /challenge
+          - img [ref=e344]
+          - generic [ref=e348]: 挑战
+      - listitem [ref=e349]:
+        - link "成长" [ref=e350] [cursor=pointer]:
+          - /url: /growth
+          - img [ref=e351]
+          - generic [ref=e353]: 成长
+      - listitem [ref=e354]:
+        - link "我的" [ref=e355] [cursor=pointer]:
+          - /url: /profile
+          - img [ref=e356]
+          - generic [ref=e359]: 我的

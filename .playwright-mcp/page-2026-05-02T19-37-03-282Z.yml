@@ -1,0 +1,39 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - img "法治成长营 蓝小秦 粉小漫 海岸场景" [ref=e5]
+    - generic [ref=e7]:
+      - heading "法治成长营" [level=1] [ref=e8]
+      - paragraph [ref=e9]: 和蓝小秦、粉小漫一起，点亮法治知识
+  - generic [ref=e10]:
+    - generic [ref=e11]: 给自己起个昵称
+    - textbox "例如：勇敢的小明" [ref=e12]: 测试同学
+  - generic [ref=e13]:
+    - heading "选择你的身份" [level=2] [ref=e14]
+    - generic [ref=e15]:
+      - button "🎈 小学生 趣味启蒙 动画+游戏，快乐学法律" [ref=e16]:
+        - generic [ref=e20]: 🎈
+        - generic [ref=e21]: 小学生
+        - generic [ref=e22]: 趣味启蒙
+        - paragraph [ref=e23]: 动画+游戏，快乐学法律
+      - button "🎒 初中生 青春挑战 案例+互动，校园法律守护" [active] [ref=e24]:
+        - img [ref=e47]
+        - generic [ref=e25]: 🎒
+        - generic [ref=e26]: 初中生
+        - generic [ref=e27]: 青春挑战
+        - paragraph [ref=e28]: 案例+互动，校园法律守护
+      - button "📚 高中生 案例提升 深度案例，提升法治素养" [ref=e29]:
+        - generic [ref=e30]: 📚
+        - generic [ref=e31]: 高中生
+        - generic [ref=e32]: 案例提升
+        - paragraph [ref=e33]: 深度案例，提升法治素养
+      - button "🎓 大学生 权益成长 权益保护，走向社会" [ref=e34]:
+        - generic [ref=e35]: 🎓
+        - generic [ref=e36]: 大学生
+        - generic [ref=e37]: 权益成长
+        - paragraph [ref=e38]: 权益保护，走向社会
+    - paragraph [ref=e39]: 老师入口 · 即将上线
+  - generic [ref=e41]:
+    - button "确认身份，进入成长营" [ref=e42]:
+      - text: 确认身份，进入成长营
+      - img [ref=e43]
+    - paragraph [ref=e45]: 可在「我的-设置」中重新切换

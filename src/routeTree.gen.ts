@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as StudyRouteImport } from './routes/study'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as OutfitRouteImport } from './routes/outfit'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as GrowthRouteImport } from './routes/growth'
 import { Route as ChallengeRouteImport } from './routes/challenge'
@@ -19,6 +20,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as StudyCourseIdRouteImport } from './routes/study.$courseId'
 import { Route as QuizCourseIdRouteImport } from './routes/quiz.$courseId'
 import { Route as QuizCourseIdResultRouteImport } from './routes/quiz.$courseId.result'
+import { Route as QuizCourseIdIntroRouteImport } from './routes/quiz.$courseId.intro'
 
 const WelcomeRoute = WelcomeRouteImport.update({
   id: '/welcome',
@@ -33,6 +35,11 @@ const StudyRoute = StudyRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutfitRoute = OutfitRouteImport.update({
+  id: '/outfit',
+  path: '/outfit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -70,17 +77,24 @@ const QuizCourseIdResultRoute = QuizCourseIdResultRouteImport.update({
   path: '/result',
   getParentRoute: () => QuizCourseIdRoute,
 } as any)
+const QuizCourseIdIntroRoute = QuizCourseIdIntroRouteImport.update({
+  id: '/intro',
+  path: '/intro',
+  getParentRoute: () => QuizCourseIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/challenge': typeof ChallengeRoute
   '/growth': typeof GrowthRoute
   '/home': typeof HomeRoute
+  '/outfit': typeof OutfitRoute
   '/profile': typeof ProfileRoute
   '/study': typeof StudyRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/quiz/$courseId': typeof QuizCourseIdRouteWithChildren
   '/study/$courseId': typeof StudyCourseIdRoute
+  '/quiz/$courseId/intro': typeof QuizCourseIdIntroRoute
   '/quiz/$courseId/result': typeof QuizCourseIdResultRoute
 }
 export interface FileRoutesByTo {
@@ -88,11 +102,13 @@ export interface FileRoutesByTo {
   '/challenge': typeof ChallengeRoute
   '/growth': typeof GrowthRoute
   '/home': typeof HomeRoute
+  '/outfit': typeof OutfitRoute
   '/profile': typeof ProfileRoute
   '/study': typeof StudyRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/quiz/$courseId': typeof QuizCourseIdRouteWithChildren
   '/study/$courseId': typeof StudyCourseIdRoute
+  '/quiz/$courseId/intro': typeof QuizCourseIdIntroRoute
   '/quiz/$courseId/result': typeof QuizCourseIdResultRoute
 }
 export interface FileRoutesById {
@@ -101,11 +117,13 @@ export interface FileRoutesById {
   '/challenge': typeof ChallengeRoute
   '/growth': typeof GrowthRoute
   '/home': typeof HomeRoute
+  '/outfit': typeof OutfitRoute
   '/profile': typeof ProfileRoute
   '/study': typeof StudyRouteWithChildren
   '/welcome': typeof WelcomeRoute
   '/quiz/$courseId': typeof QuizCourseIdRouteWithChildren
   '/study/$courseId': typeof StudyCourseIdRoute
+  '/quiz/$courseId/intro': typeof QuizCourseIdIntroRoute
   '/quiz/$courseId/result': typeof QuizCourseIdResultRoute
 }
 export interface FileRouteTypes {
@@ -115,11 +133,13 @@ export interface FileRouteTypes {
     | '/challenge'
     | '/growth'
     | '/home'
+    | '/outfit'
     | '/profile'
     | '/study'
     | '/welcome'
     | '/quiz/$courseId'
     | '/study/$courseId'
+    | '/quiz/$courseId/intro'
     | '/quiz/$courseId/result'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -127,11 +147,13 @@ export interface FileRouteTypes {
     | '/challenge'
     | '/growth'
     | '/home'
+    | '/outfit'
     | '/profile'
     | '/study'
     | '/welcome'
     | '/quiz/$courseId'
     | '/study/$courseId'
+    | '/quiz/$courseId/intro'
     | '/quiz/$courseId/result'
   id:
     | '__root__'
@@ -139,11 +161,13 @@ export interface FileRouteTypes {
     | '/challenge'
     | '/growth'
     | '/home'
+    | '/outfit'
     | '/profile'
     | '/study'
     | '/welcome'
     | '/quiz/$courseId'
     | '/study/$courseId'
+    | '/quiz/$courseId/intro'
     | '/quiz/$courseId/result'
   fileRoutesById: FileRoutesById
 }
@@ -152,6 +176,7 @@ export interface RootRouteChildren {
   ChallengeRoute: typeof ChallengeRoute
   GrowthRoute: typeof GrowthRoute
   HomeRoute: typeof HomeRoute
+  OutfitRoute: typeof OutfitRoute
   ProfileRoute: typeof ProfileRoute
   StudyRoute: typeof StudyRouteWithChildren
   WelcomeRoute: typeof WelcomeRoute
@@ -179,6 +204,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outfit': {
+      id: '/outfit'
+      path: '/outfit'
+      fullPath: '/outfit'
+      preLoaderRoute: typeof OutfitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -230,6 +262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizCourseIdResultRouteImport
       parentRoute: typeof QuizCourseIdRoute
     }
+    '/quiz/$courseId/intro': {
+      id: '/quiz/$courseId/intro'
+      path: '/intro'
+      fullPath: '/quiz/$courseId/intro'
+      preLoaderRoute: typeof QuizCourseIdIntroRouteImport
+      parentRoute: typeof QuizCourseIdRoute
+    }
   }
 }
 
@@ -244,10 +283,12 @@ const StudyRouteChildren: StudyRouteChildren = {
 const StudyRouteWithChildren = StudyRoute._addFileChildren(StudyRouteChildren)
 
 interface QuizCourseIdRouteChildren {
+  QuizCourseIdIntroRoute: typeof QuizCourseIdIntroRoute
   QuizCourseIdResultRoute: typeof QuizCourseIdResultRoute
 }
 
 const QuizCourseIdRouteChildren: QuizCourseIdRouteChildren = {
+  QuizCourseIdIntroRoute: QuizCourseIdIntroRoute,
   QuizCourseIdResultRoute: QuizCourseIdResultRoute,
 }
 
@@ -260,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChallengeRoute: ChallengeRoute,
   GrowthRoute: GrowthRoute,
   HomeRoute: HomeRoute,
+  OutfitRoute: OutfitRoute,
   ProfileRoute: ProfileRoute,
   StudyRoute: StudyRouteWithChildren,
   WelcomeRoute: WelcomeRoute,

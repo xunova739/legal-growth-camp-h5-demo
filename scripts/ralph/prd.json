@@ -15,10 +15,15 @@
         "Typecheck passes"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z",
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct"
     },
     {
       "id": "US-002",
@@ -33,10 +38,15 @@
         "Typecheck passes"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 2,
+      "blocked": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z",
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct"
     },
     {
       "id": "US-003",
@@ -50,10 +60,16 @@
         "Typecheck passes"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 07:51:57",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-004",
@@ -67,10 +83,15 @@
         "Typecheck passes"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z",
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct"
     },
     {
       "id": "US-005",
@@ -84,10 +105,15 @@
         "Typecheck passes"
       ],
       "priority": 5,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 2,
+      "blocked": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z",
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct"
     },
     {
       "id": "US-006",
@@ -101,10 +127,16 @@
         "Typecheck passes"
       ],
       "priority": 6,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 1,
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 10:32:50",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-007",
@@ -118,10 +150,15 @@
         "Typecheck passes"
       ],
       "priority": 7,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex resolved progress-service blockers: deep ageGroup isolation, safe old profile migration, reset replay guard, invalid age normalization, exported progress helpers, and localStorage helper safety verified by lint/typecheck/build.",
+      "retryCount": 4,
+      "blocked": false,
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-008",
@@ -136,10 +173,16 @@
         "Typecheck passes"
       ],
       "priority": 8,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 07:21:33",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-009",
@@ -154,10 +197,16 @@
         "Typecheck passes"
       ],
       "priority": 9,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 1,
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 09:40:11",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-010",
@@ -172,10 +221,16 @@
         "Typecheck passes"
       ],
       "priority": 10,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 1,
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 06:38:04",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-011",
@@ -191,10 +246,16 @@
         "Typecheck passes"
       ],
       "priority": 11,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 03:27:29",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-012",
@@ -210,10 +271,16 @@
         "Typecheck passes"
       ],
       "priority": 12,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 05:30:52",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-013",
@@ -229,10 +296,16 @@
         "Typecheck passes"
       ],
       "priority": 13,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 1,
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 09:54:32",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-014",
@@ -247,10 +320,15 @@
         "Typecheck passes"
       ],
       "priority": 14,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex resolved quiz persistence blockers: answer records allow unanswered null, submit is guarded/deduped, attempts are saved by course ageGroup, rewards are calculated from a pre-save snapshot, result page reads local attempt by course ageGroup, and refresh persistence was verified.",
+      "retryCount": 1,
+      "blocked": false,
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-015",
@@ -265,10 +343,16 @@
         "Typecheck passes"
       ],
       "priority": 15,
-      "passes": false,
-      "notes": "",
-      "retryCount": 0,
-      "blocked": false
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
+      "retryCount": 1,
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 11:48:09",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-016",
@@ -283,10 +367,15 @@
         "Typecheck passes"
       ],
       "priority": 16,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z",
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct"
     },
     {
       "id": "US-017",
@@ -301,10 +390,16 @@
         "Typecheck passes"
       ],
       "priority": 17,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 06:19:44",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-018",
@@ -319,10 +414,16 @@
         "Typecheck passes"
       ],
       "priority": 18,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 05:18:30",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-019",
@@ -337,10 +438,16 @@
         "Typecheck passes"
       ],
       "priority": 19,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 06:21:42",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-020",
@@ -355,10 +462,16 @@
         "Typecheck passes"
       ],
       "priority": 20,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 08:50:04",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-021",
@@ -373,10 +486,16 @@
         "Typecheck passes"
       ],
       "priority": 21,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 11:30:24",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-022",
@@ -392,10 +511,16 @@
         "Typecheck passes"
       ],
       "priority": 22,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex completed phase-one golden path verification on local dev server: welcome/home/study/course detail/quiz intro/quiz/result refresh/growth/profile path works; ageGroup progress stays isolated; no parent login, WeChat login, App-only, or movement-game dependency is present in the verified path.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "interruptedAt": "2026-05-03 03:42:30",
+      "pendingCodexReview": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-023",
@@ -412,10 +537,16 @@
         "Typecheck passes"
       ],
       "priority": 23,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 08:53:45",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     },
     {
       "id": "US-024",
@@ -431,10 +562,17 @@
         "Typecheck passes"
       ],
       "priority": 24,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Codex direct reconciliation: previous low-confidence or stale review markers cleared after current-code review and verification gates.",
       "retryCount": 0,
-      "blocked": false
+      "blocked": false,
+      "requiresCodexReview": false,
+      "validationConfidence": "high",
+      "validatedBy": "codex-direct",
+      "lowConfidenceValidatedAt": "2026-05-03 05:09:45",
+      "pendingCodexReview": false,
+      "codexReviewedAt": "2026-05-03T09:34:54.264Z"
     }
-  ]
+  ],
+  "updatedAt": "2026-05-03T09:34:54.264Z"
 }

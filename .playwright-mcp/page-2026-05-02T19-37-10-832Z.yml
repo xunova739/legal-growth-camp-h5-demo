@@ -1,0 +1,121 @@
+- generic [ref=e51]:
+  - generic [ref=e53]:
+    - generic [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]: 👦
+        - generic [ref=e57]:
+          - paragraph [ref=e58]: 下午好，测试同学！
+          - generic [ref=e59]:
+            - img [ref=e60]
+            - text: Lv.3
+      - generic [ref=e62]:
+        - img [ref=e63]
+        - text: 已连续签到
+        - generic [ref=e65]: "12"
+        - text: 天
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - heading "我的成长之旅" [level=2] [ref=e68]
+        - paragraph [ref=e69]: 点亮法治知识，记录每一次进步
+        - button "查看成长档案" [ref=e70]:
+          - text: 查看成长档案
+          - img [ref=e71]
+      - generic [ref=e73]:
+        - img "蓝小秦" [ref=e74]
+        - img "粉小漫" [ref=e75]
+  - generic [ref=e77]:
+    - generic [ref=e78]:
+      - paragraph [ref=e79]: 12天
+      - paragraph [ref=e80]: 学习天数
+    - generic [ref=e81]:
+      - paragraph [ref=e82]: "1280"
+      - paragraph [ref=e83]: 累计积分
+    - generic [ref=e84]:
+      - paragraph [ref=e85]: 6枚
+      - paragraph [ref=e86]: 徽章
+    - generic [ref=e87]:
+      - paragraph [ref=e88]: 3/5
+      - paragraph [ref=e89]: 证书
+  - generic [ref=e91]:
+    - link "📘 学习" [ref=e92] [cursor=pointer]:
+      - /url: /study
+      - generic [ref=e93]: 📘
+      - generic [ref=e94]: 学习
+    - link "🎯 挑战" [ref=e95] [cursor=pointer]:
+      - /url: /challenge
+      - generic [ref=e96]: 🎯
+      - generic [ref=e97]: 挑战
+    - link "🛡️ 勋章" [ref=e98] [cursor=pointer]:
+      - /url: /growth
+      - generic [ref=e99]: 🛡️
+      - generic [ref=e100]: 勋章
+    - link "📊 成长" [ref=e101] [cursor=pointer]:
+      - /url: /growth
+      - generic [ref=e102]: 📊
+      - generic [ref=e103]: 成长
+  - generic [ref=e104]:
+    - generic [ref=e105]:
+      - heading "今日推荐" [level=2] [ref=e106]:
+        - img [ref=e108]
+        - text: 今日推荐
+      - generic [ref=e111]: 查看全部 ›
+    - generic [ref=e112]:
+      - link "📋 校园冲突与证据保护 初中 学会保护自己，依法应对欺凌 📚 4 课 ⏱ 20 分钟 进阶" [ref=e113] [cursor=pointer]:
+        - /url: /study/anti-bully-junior
+        - generic [ref=e114]: 📋
+        - generic [ref=e115]:
+          - generic [ref=e116]:
+            - heading "校园冲突与证据保护" [level=3] [ref=e117]
+            - generic [ref=e118]: 初中
+          - paragraph [ref=e119]: 学会保护自己，依法应对欺凌
+          - generic [ref=e120]:
+            - generic [ref=e121]: 📚 4 课
+            - generic [ref=e122]: ⏱ 20 分钟
+            - generic [ref=e123]: 进阶
+        - img [ref=e124]
+      - link "🔒 网络社交与隐私保护 初中 安全社交，保护隐私 📚 4 课 ⏱ 18 分钟 进阶" [ref=e126] [cursor=pointer]:
+        - /url: /study/online-privacy-junior
+        - generic [ref=e127]: 🔒
+        - generic [ref=e128]:
+          - generic [ref=e129]:
+            - heading "网络社交与隐私保护" [level=3] [ref=e130]
+            - generic [ref=e131]: 初中
+          - paragraph [ref=e132]: 安全社交，保护隐私
+          - generic [ref=e133]:
+            - generic [ref=e134]: 📚 4 课
+            - generic [ref=e135]: ⏱ 18 分钟
+            - generic [ref=e136]: 进阶
+        - img [ref=e137]
+  - generic [ref=e139]:
+    - generic [ref=e140]: 🔥
+    - generic [ref=e141]:
+      - paragraph [ref=e142]: 坚持就是胜利
+      - paragraph [ref=e143]: 再学 2 课就能解锁「成长卫士」勋章
+    - img [ref=e144]
+  - navigation [ref=e146]:
+    - list [ref=e147]:
+      - listitem [ref=e148]:
+        - link "首页" [ref=e149] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e150]
+          - generic [ref=e153]: 首页
+      - listitem [ref=e154]:
+        - link "学习" [ref=e155] [cursor=pointer]:
+          - /url: /study
+          - img [ref=e156]
+          - generic [ref=e158]: 学习
+      - listitem [ref=e159]:
+        - link "挑战" [ref=e160] [cursor=pointer]:
+          - /url: /challenge
+          - img [ref=e162]
+          - generic [ref=e166]: 挑战
+      - listitem [ref=e167]:
+        - link "成长" [ref=e168] [cursor=pointer]:
+          - /url: /growth
+          - img [ref=e169]
+          - generic [ref=e171]: 成长
+      - listitem [ref=e172]:
+        - link "我的" [ref=e173] [cursor=pointer]:
+          - /url: /profile
+          - img [ref=e174]
+          - generic [ref=e177]: 我的

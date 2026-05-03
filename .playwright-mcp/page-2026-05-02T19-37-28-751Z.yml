@@ -1,0 +1,91 @@
+- generic [ref=e180]:
+  - banner [ref=e181]:
+    - heading "普法学习" [level=1] [ref=e182]
+    - paragraph [ref=e183]: 初中生精选课程，跟着小秦小漫一起学
+    - generic [ref=e184]:
+      - img [ref=e185]
+      - generic [ref=e188]: 搜索课程，例如 校园安全
+  - generic [ref=e190]:
+    - button "全部" [ref=e191]
+    - button "校园安全" [ref=e192]
+    - button "网络安全" [ref=e193]
+  - generic [ref=e194]:
+    - link "📋 校园冲突与证据保护 初中 学会保护自己，依法应对欺凌 校园安全 4 题 20 分钟 未开始 小测 进阶" [ref=e195] [cursor=pointer]:
+      - /url: /study/anti-bully-junior
+      - generic [ref=e196]:
+        - generic [ref=e197]: 📋
+        - generic [ref=e198]:
+          - generic [ref=e199]:
+            - heading "校园冲突与证据保护" [level=3] [ref=e200]
+            - generic [ref=e201]: 初中
+          - paragraph [ref=e202]: 学会保护自己，依法应对欺凌
+          - generic [ref=e203]:
+            - generic [ref=e204]: 校园安全
+            - generic [ref=e205]:
+              - img [ref=e206]
+              - text: 4 题
+            - generic [ref=e208]:
+              - img [ref=e209]
+              - text: 20 分钟
+          - generic [ref=e212]:
+            - generic [ref=e214]:
+              - img [ref=e215]
+              - generic [ref=e217]: 未开始
+            - generic [ref=e218]:
+              - generic [ref=e219]:
+                - img [ref=e220]
+                - text: 小测
+              - generic [ref=e226]: 进阶
+    - link "🔒 网络社交与隐私保护 初中 安全社交，保护隐私 网络安全 4 题 18 分钟 未开始 小测 进阶" [ref=e227] [cursor=pointer]:
+      - /url: /study/online-privacy-junior
+      - generic [ref=e228]:
+        - generic [ref=e229]: 🔒
+        - generic [ref=e230]:
+          - generic [ref=e231]:
+            - heading "网络社交与隐私保护" [level=3] [ref=e232]
+            - generic [ref=e233]: 初中
+          - paragraph [ref=e234]: 安全社交，保护隐私
+          - generic [ref=e235]:
+            - generic [ref=e236]: 网络安全
+            - generic [ref=e237]:
+              - img [ref=e238]
+              - text: 4 题
+            - generic [ref=e240]:
+              - img [ref=e241]
+              - text: 18 分钟
+          - generic [ref=e244]:
+            - generic [ref=e246]:
+              - img [ref=e247]
+              - generic [ref=e249]: 未开始
+            - generic [ref=e250]:
+              - generic [ref=e251]:
+                - img [ref=e252]
+                - text: 小测
+              - generic [ref=e258]: 进阶
+  - navigation [ref=e259]:
+    - list [ref=e260]:
+      - listitem [ref=e261]:
+        - link "首页" [ref=e262] [cursor=pointer]:
+          - /url: /home
+          - img [ref=e263]
+          - generic [ref=e266]: 首页
+      - listitem [ref=e267]:
+        - link "学习" [ref=e268] [cursor=pointer]:
+          - /url: /study
+          - img [ref=e269]
+          - generic [ref=e271]: 学习
+      - listitem [ref=e272]:
+        - link "挑战" [ref=e273] [cursor=pointer]:
+          - /url: /challenge
+          - img [ref=e275]
+          - generic [ref=e279]: 挑战
+      - listitem [ref=e280]:
+        - link "成长" [ref=e281] [cursor=pointer]:
+          - /url: /growth
+          - img [ref=e282]
+          - generic [ref=e284]: 成长
+      - listitem [ref=e285]:
+        - link "我的" [ref=e286] [cursor=pointer]:
+          - /url: /profile
+          - img [ref=e287]
+          - generic [ref=e290]: 我的

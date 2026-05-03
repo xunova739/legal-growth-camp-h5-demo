@@ -1,8 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { AGE_GROUPS, type AgeGroup } from "@/lib/mock-data";
+import { getAgeSegments } from "@/lib/content-service";
+import type { AgeGroup } from "@/lib/content-types";
 import { saveProfile, getProfile } from "@/lib/storage";
+import { setCurrentAgeGroup } from "@/lib/progress-service";
 import heroCoast from "@/assets/scenes/hero-coast.jpg";
+import blueIp from "@/assets/ip/blue-xiaoqin.png";
+import pinkIp from "@/assets/ip/pink-xiaoman.png";
 import { Check, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/welcome")({
@@ -20,26 +24,35 @@ function WelcomePage() {
   const [age, setAge] = useState<AgeGroup>(existing?.age ?? "primary");
 
   const submit = () => {
-    saveProfile({ nickname: nickname.trim() || "小同学", age });
+    const finalNickname = nickname.trim() || "小同学";
+    saveProfile({ nickname: finalNickname, age });
+    setCurrentAgeGroup(age);
     navigate({ to: "/home" });
   };
 
   return (
     <div className="min-h-screen bg-coast">
       <div className="mx-auto min-h-screen w-full max-w-[480px] bg-background pb-32 shadow-2xl">
-        {/* 顶部品牌 */}
+        {/* 顶部品牌 - IP 首屏主视觉 */}
         <div className="relative">
           <img
             src={heroCoast}
-            alt="法治成长营 蓝小秦 粉小漫 海岸场景"
+            alt="法治成长营 海岸场景"
             width={1536}
             height={896}
             className="h-56 w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-          <div className="absolute bottom-3 left-4 right-4">
-            <h1 className="text-2xl font-extrabold text-brand-deep drop-shadow-sm">法治成长营</h1>
-            <p className="text-xs text-brand-deep/80">和蓝小秦、粉小漫一起，点亮法治知识</p>
+          {/* 蓝小秦和粉小漫作为首屏主视觉 */}
+          <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+            <div>
+              <h1 className="text-2xl font-extrabold text-brand-deep drop-shadow-sm">法治成长营</h1>
+              <p className="text-xs text-brand-deep/80">和蓝小秦、粉小漫一起，点亮法治知识</p>
+            </div>
+            <div className="flex items-end -space-x-3">
+              <img src={blueIp} alt="蓝小秦" width={1024} height={1024} className="size-28 object-contain drop-shadow-xl" />
+              <img src={pinkIp} alt="粉小漫" width={1024} height={1024} className="size-28 object-contain drop-shadow-xl" />
+            </div>
           </div>
         </div>
 
@@ -59,7 +72,7 @@ function WelcomePage() {
         <section className="px-4 pt-6">
           <h2 className="mb-3 text-sm font-semibold text-foreground">选择你的身份</h2>
           <div className="grid grid-cols-2 gap-3">
-            {AGE_GROUPS.map((g) => {
+            {getAgeSegments().map((g) => {
               const active = g.id === age;
               return (
                 <button
