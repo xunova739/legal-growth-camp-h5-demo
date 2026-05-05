@@ -3,7 +3,17 @@ import { PhoneFrame } from "@/components/PhoneFrame";
 import { AppHeader } from "@/components/AppHeader";
 import { getCourseById, getQuestionsByCourseId, getQuizConfig } from "@/lib/content-service";
 import blueIp from "@/assets/ip/blue-xiaoqin.png";
-import { Play, Clock, Award, BookOpen, Target, ChevronRight, FileQuestion, Loader2, AlertTriangle } from "lucide-react";
+import {
+  Play,
+  Clock,
+  Award,
+  BookOpen,
+  Target,
+  ChevronRight,
+  FileQuestion,
+  Loader2,
+  AlertTriangle,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 
 export const Route = createFileRoute("/quiz/$courseId/intro")({
@@ -149,7 +159,13 @@ function QuizIntro() {
 
       {/* IP Encouragement */}
       <section className="mx-4 mt-4 flex items-center gap-3 rounded-2xl bg-card p-3 shadow-card">
-        <img src={blueIp} alt="蓝小秦" width={1024} height={1024} className="size-14 object-contain" />
+        <img
+          src={blueIp}
+          alt="蓝小秦"
+          width={1024}
+          height={1024}
+          className="size-14 object-contain"
+        />
         <div className="flex-1 rounded-2xl rounded-bl-none bg-brand-soft px-3 py-2">
           <p className="text-xs leading-relaxed text-foreground">
             加油！相信你一定能通关这次小测！遇到不确定的题目，记住我们学过的知识要点哦 ✨

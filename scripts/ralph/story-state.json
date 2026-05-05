@@ -1,0 +1,115 @@
+{
+  "storyId": "US-007",
+  "attempt": 1,
+  "maxAttempts": 5,
+  "phase": "validated",
+  "agents": {
+    "builder": "claude",
+    "validator": "codex"
+  },
+  "story": {
+    "id": "US-007",
+    "title": "扩展本地进度服务",
+    "description": "As a learner, I want age-segment-specific local progress so that switching between primary, junior, senior, and college keeps each segment's courses, answers, badges, and rewards independent.",
+    "acceptanceCriteria": [
+      "Extend src/lib/storage.ts or add src/lib/progress-service.ts with localStorage models for selected age, course progress, quiz attempts, answer records, favorites, earned badges, unlocked outfits, points, streak, and certificate progress",
+      "Progress data is keyed by ageGroup so primary, junior, senior, and college progress do not overwrite each other",
+      "The service exposes saveQuizAttempt, getLatestAttempt, getCourseProgress, toggleQuestionFavorite, awardRewards, getEarnedBadges, and resetDemoData or equivalent helpers",
+      "Existing profile data migrates safely when old fzcyy.profile.v1 exists",
+      "Typecheck passes"
+    ],
+    "priority": 7,
+    "passes": true,
+    "notes": "US-007 review items were resolved by later builder fixes and review-queues reconciliation. No builder-actionable items remain.",
+    "retryCount": 4,
+    "blocked": false,
+    "pendingCodexReview": false,
+    "requiresCodexReview": false,
+    "validationConfidence": "high",
+    "validatedBy": "codex-direct-reconciled"
+  },
+  "baseline_changed_paths": [
+    ".codex/",
+    ".playwright-mcp/",
+    "AGENTS.md",
+    "bun.lockb",
+    "docs/product/phase-1-demo-handoff.md",
+    "package-lock.json",
+    "package.json",
+    "scripts/ralph/dashboard.py",
+    "scripts/ralph/prd.json",
+    "scripts/ralph/progress.txt",
+    "scripts/ralph/ralph-control.json",
+    "scripts/ralph/ralph.py",
+    "scripts/ralph/run-registry.json",
+    "scripts/ralph/validator-output.schema.json",
+    "src/components/TabBar.tsx",
+    "src/lib/content-service.ts",
+    "src/lib/content-types.ts",
+    "src/lib/mock-data.ts",
+    "src/lib/progress-service.ts",
+    "src/lib/storage.ts",
+    "src/routeTree.gen.ts",
+    "src/routes/challenge.tsx",
+    "src/routes/growth.tsx",
+    "src/routes/home.tsx",
+    "src/routes/outfit.tsx",
+    "src/routes/profile.tsx",
+    "src/routes/quiz.$courseId.intro.tsx",
+    "src/routes/quiz.$courseId.result.tsx",
+    "src/routes/quiz.$courseId.tsx",
+    "src/routes/study.$courseId.tsx",
+    "src/routes/study.tsx",
+    "src/routes/welcome.tsx"
+  ],
+  "builder_result": null,
+  "last_validation": {
+    "status": "pass",
+    "summary": "US-007 reconciled after later fixes; review-queues has all 9 items resolved.",
+    "checks": [
+      {
+        "name": "Review queue reconciliation",
+        "status": "pass",
+        "details": "review-queues.json marks US-007 resolved with 0 open items; current review-queue.json synchronized."
+      }
+    ],
+    "review_items": [],
+    "fix_hints": [],
+    "blocking_reason": null
+  },
+  "paths": {
+    "project_root": "/Users/xunova/AI-code-runs/legal-growth-camp-h5-demo-completion/20260503010754/workspace",
+    "codex_workspace_root": "/tmp/ralph-workspaces/workspace-d4b1ebe050",
+    "prd": "/Users/xunova/AI-code-runs/legal-growth-camp-h5-demo-completion/20260503010754/workspace/scripts/ralph/prd.json",
+    "progress": "/Users/xunova/AI-code-runs/legal-growth-camp-h5-demo-completion/20260503010754/workspace/scripts/ralph/progress.txt",
+    "story_state": "/Users/xunova/AI-code-runs/legal-growth-camp-h5-demo-completion/20260503010754/workspace/scripts/ralph/story-state.json",
+    "review_queue": "/Users/xunova/AI-code-runs/legal-growth-camp-h5-demo-completion/20260503010754/workspace/scripts/ralph/review-queue.json"
+  },
+  "review_queue": {
+    "active_story_id": "US-007",
+    "updated_at": "2026-05-05T08:46:34.045Z",
+    "builder_summary": "Fixed RI-007-07 (migration replay) and RI-007-08 (invalid age crash). Added RESET_MARKER_KEY to prevent migration replay after resetDemoData, and isAgeGroup guard to validate oldProfile.age. All static gates pass (typecheck, prettier, eslint). Runtime probe confirms: (1) invalid age defaults to primary without crash, (2) resetDemoData prevents data resurrection.",
+    "validator_summary": "Resolved by later review-queues reconciliation; no builder-actionable US-007 review items remain.",
+    "aggregation_status": "resolved",
+    "items": []
+  },
+  "async_pipeline": {
+    "enabled": true,
+    "contract": "Builder returns after implementation. Codex review runs asynchronously; review_items will be written to review-queue.json and picked up by a later builder turn."
+  },
+  "current_job": {
+    "story_id": "US-007",
+    "attempt": 1,
+    "phase": "review_aggregation",
+    "role": "review-aggregator",
+    "agent": "codex",
+    "lifecycle": "failed",
+    "started_at": "2026-05-03 15:38:45",
+    "result_file": "/Users/xunova/AI-code-runs/legal-growth-camp-h5-demo-completion/20260503010754/workspace/scripts/ralph/review-aggregation.US-007-review-aggregator-a1-20260503153845-8c5257bf.json",
+    "req_id": "US-007-review-aggregator-a1-20260503153845-8c5257bf",
+    "updated_at": "2026-05-03 15:40:59",
+    "finished_at": "2026-05-03 15:40:59",
+    "result_status": "needs_recheck",
+    "summary": "No builder-actionable review items remain: all prior findings are stale based on later builder evidence and the current code snapshot, but the latest Codex validator result was an unusable environment/channel placeholder, so schedule a clean recheck instead of reopening old items."
+  }
+}

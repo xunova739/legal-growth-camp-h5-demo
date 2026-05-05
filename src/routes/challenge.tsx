@@ -1,7 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { TabBar } from "@/components/TabBar";
-import { getChallenges, getQuestionsByCourseId, getQuizConfig, getCoursesByAge } from "@/lib/content-service";
+import {
+  getChallenges,
+  getQuestionsByCourseId,
+  getQuizConfig,
+  getCoursesByAge,
+} from "@/lib/content-service";
 import { getCurrentAgeGroup } from "@/lib/progress-service";
 import blueIp from "@/assets/ip/blue-xiaoqin.png";
 import pinkIp from "@/assets/ip/pink-xiaoman.png";
@@ -29,8 +34,20 @@ function ChallengePage() {
           </div>
           <div className="mt-3 flex items-end justify-between">
             <div className="flex -space-x-2 opacity-50">
-              <img src={blueIp} alt="" width={1024} height={1024} className="size-16 object-contain" />
-              <img src={pinkIp} alt="" width={1024} height={1024} className="size-16 object-contain" />
+              <img
+                src={blueIp}
+                alt=""
+                width={1024}
+                height={1024}
+                className="size-16 object-contain"
+              />
+              <img
+                src={pinkIp}
+                alt=""
+                width={1024}
+                height={1024}
+                className="size-16 object-contain"
+              />
             </div>
             <span className="rounded-full bg-muted-foreground/20 px-3 py-1.5 text-xs font-semibold text-muted-foreground">
               二期敬请期待

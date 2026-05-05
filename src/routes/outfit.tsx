@@ -44,13 +44,23 @@ function OutfitPage() {
               <p className="mt-1 text-2xl font-extrabold">
                 {unlockedCount}/{totalCount}
               </p>
-              <p className="mt-0.5 text-[11px] text-white/80">
-                完成课程解锁更多装扮
-              </p>
+              <p className="mt-0.5 text-[11px] text-white/80">完成课程解锁更多装扮</p>
             </div>
             <div className="flex -space-x-2">
-              <img src={blueIp} alt="蓝小秦" width={1024} height={1024} className="size-16 object-contain drop-shadow" />
-              <img src={pinkIp} alt="粉小漫" width={1024} height={1024} className="size-16 object-contain drop-shadow" />
+              <img
+                src={blueIp}
+                alt="蓝小秦"
+                width={1024}
+                height={1024}
+                className="size-16 object-contain drop-shadow"
+              />
+              <img
+                src={pinkIp}
+                alt="粉小漫"
+                width={1024}
+                height={1024}
+                className="size-16 object-contain drop-shadow"
+              />
             </div>
           </div>
         </div>
@@ -115,7 +125,13 @@ function OutfitCard({
   isUnlocked,
   ipImage,
 }: {
-  outfit: { id: string; name: string; outfitName: string; unlockCondition: string; description?: string };
+  outfit: {
+    id: string;
+    name: string;
+    outfitName: string;
+    unlockCondition: string;
+    description?: string;
+  };
   isUnlocked: boolean;
   ipImage: string;
 }) {
@@ -150,7 +166,9 @@ function OutfitCard({
       </div>
 
       {/* 装扮名称 */}
-      <p className={`mt-2 text-center text-sm font-medium ${isUnlocked ? "text-foreground" : "text-muted-foreground"}`}>
+      <p
+        className={`mt-2 text-center text-sm font-medium ${isUnlocked ? "text-foreground" : "text-muted-foreground"}`}
+      >
         {outfit.outfitName}
       </p>
 

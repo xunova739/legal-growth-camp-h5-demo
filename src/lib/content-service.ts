@@ -134,7 +134,7 @@ export function computeUnlockedBadges(
   completedCourseIds: string[],
   points: number,
   streak: number,
-  accuracyRate: number
+  accuracyRate: number,
 ): string[] {
   const unlocked: string[] = [];
 

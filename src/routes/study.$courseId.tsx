@@ -1,9 +1,27 @@
 import { createFileRoute, Link, useNavigate, notFound } from "@tanstack/react-router";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { AppHeader } from "@/components/AppHeader";
-import { getCourseById, getCourseLessons, getCourseDuration, getQuestionsByCourseId } from "@/lib/content-service";
+import {
+  getCourseById,
+  getCourseLessons,
+  getCourseDuration,
+  getQuestionsByCourseId,
+} from "@/lib/content-service";
 import blueIp from "@/assets/ip/blue-xiaoqin.png";
-import { Play, BookOpen, Clock, Star, Lock, Target, Lightbulb, Award, ChevronRight, Sparkles, Loader2, AlertTriangle } from "lucide-react";
+import {
+  Play,
+  BookOpen,
+  Clock,
+  Star,
+  Lock,
+  Target,
+  Lightbulb,
+  Award,
+  ChevronRight,
+  Sparkles,
+  Loader2,
+  AlertTriangle,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 
 export const Route = createFileRoute("/study/$courseId")({
@@ -50,12 +68,13 @@ function CourseDetail() {
   // Related courses - 错误处理
   let relatedCourses: { id: string; title: string; subtitle: string; emoji?: string }[] = [];
   try {
-    relatedCourses = (course.relatedCourseIds
-      ?.map((id: string) => {
-        const c = getCourseById(id);
-        return c ? { id: c.id, title: c.title, subtitle: c.subtitle, emoji: c.emoji } : null;
-      })
-      .filter((c): c is NonNullable<typeof c> => c !== null) ?? []);
+    relatedCourses =
+      course.relatedCourseIds
+        ?.map((id: string) => {
+          const c = getCourseById(id);
+          return c ? { id: c.id, title: c.title, subtitle: c.subtitle, emoji: c.emoji } : null;
+        })
+        .filter((c): c is NonNullable<typeof c> => c !== null) ?? [];
   } catch {
     setHasError(true);
   }
@@ -107,8 +126,12 @@ function CourseDetail() {
             <h1 className="text-xl font-extrabold">{course.title}</h1>
             <p className="mt-1 text-xs text-white/85">{course.subtitle}</p>
             <div className="mt-3 flex items-center gap-3 text-[11px]">
-              <span className="rounded-full bg-white/20 px-2 py-0.5">📚 {getCourseLessons(course)} 课</span>
-              <span className="rounded-full bg-white/20 px-2 py-0.5">⏱ {getCourseDuration(course)}</span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5">
+                📚 {getCourseLessons(course)} 课
+              </span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5">
+                ⏱ {getCourseDuration(course)}
+              </span>
               <span className="rounded-full bg-gold-gradient px-2 py-0.5 font-bold text-gold-foreground">
                 {course.difficulty}
               </span>
@@ -119,7 +142,13 @@ function CourseDetail() {
 
       {/* IP 引导 */}
       <section className="mx-4 -mt-4 flex items-center gap-3 rounded-2xl bg-card p-3 shadow-card">
-        <img src={blueIp} alt="蓝小秦" width={1024} height={1024} className="size-14 object-contain" />
+        <img
+          src={blueIp}
+          alt="蓝小秦"
+          width={1024}
+          height={1024}
+          className="size-14 object-contain"
+        />
         <div className="flex-1 rounded-2xl rounded-bl-none bg-brand-soft px-3 py-2">
           <p className="text-xs leading-relaxed text-foreground">
             欢迎来到「{course.title}」！我会陪你一起把知识点轻松拿下 ✨
@@ -149,8 +178,12 @@ function CourseDetail() {
         <section className="px-4 pt-5">
           <h2 className="mb-2 text-sm font-bold text-foreground">📖 情景导入</h2>
           <div className="rounded-2xl bg-card p-4 shadow-soft">
-            <h3 className="text-sm font-semibold text-foreground mb-2">{course.scenarioIntro.title}</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">{course.scenarioIntro.description}</p>
+            <h3 className="text-sm font-semibold text-foreground mb-2">
+              {course.scenarioIntro.title}
+            </h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {course.scenarioIntro.description}
+            </p>
             {course.scenarioIntro.imagePrompt && (
               <div className="mt-3 rounded-xl bg-secondary p-3 text-xs text-muted-foreground italic">
                 🖼️ {course.scenarioIntro.imagePrompt}
@@ -165,22 +198,23 @@ function CourseDetail() {
         <section className="px-4 pt-5">
           <h2 className="mb-3 text-sm font-bold text-foreground">💡 知识讲解</h2>
           <div className="space-y-2">
-            {course.knowledgeCards.slice(0, 4).map((card: { id: string; title: string; content: string; emoji?: string }) => (
-              <div
-                key={card.id}
-                className="rounded-2xl bg-card p-3 shadow-soft"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-sm">
-                    {card.emoji ?? "📝"}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-sm font-semibold text-foreground">{card.title}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{card.content}</p>
+            {course.knowledgeCards
+              .slice(0, 4)
+              .map((card: { id: string; title: string; content: string; emoji?: string }) => (
+                <div key={card.id} className="rounded-2xl bg-card p-3 shadow-soft">
+                  <div className="flex items-start gap-3">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-sm">
+                      {card.emoji ?? "📝"}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-sm font-semibold text-foreground">{card.title}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                        {card.content}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         </section>
       )}
@@ -226,23 +260,25 @@ function CourseDetail() {
         <section className="px-4 pt-5 pb-20">
           <h2 className="mb-3 text-sm font-bold text-foreground">🔗 相关课程</h2>
           <div className="space-y-2">
-            {relatedCourses.map((related: { id: string; title: string; subtitle: string; emoji?: string }) => (
-              <Link
-                key={related!.id}
-                to="/study/$courseId"
-                params={{ courseId: related!.id }}
-                className="flex items-center gap-3 rounded-2xl bg-card p-3 shadow-soft"
-              >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-2xl">
-                  {related!.emoji}
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-sm font-semibold text-foreground">{related!.title}</h3>
-                  <p className="text-xs text-muted-foreground">{related!.subtitle}</p>
-                </div>
-                <ChevronRight className="size-4 text-muted-foreground" />
-              </Link>
-            ))}
+            {relatedCourses.map(
+              (related: { id: string; title: string; subtitle: string; emoji?: string }) => (
+                <Link
+                  key={related!.id}
+                  to="/study/$courseId"
+                  params={{ courseId: related!.id }}
+                  className="flex items-center gap-3 rounded-2xl bg-card p-3 shadow-soft"
+                >
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-2xl">
+                    {related!.emoji}
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-semibold text-foreground">{related!.title}</h3>
+                    <p className="text-xs text-muted-foreground">{related!.subtitle}</p>
+                  </div>
+                  <ChevronRight className="size-4 text-muted-foreground" />
+                </Link>
+              ),
+            )}
           </div>
         </section>
       )}
@@ -256,7 +292,9 @@ function CourseDetail() {
                 <BookOpen className="size-4" /> 查看讲义
               </button>
               <button
-                onClick={() => navigate({ to: "/quiz/$courseId/intro", params: { courseId: course.id } })}
+                onClick={() =>
+                  navigate({ to: "/quiz/$courseId/intro", params: { courseId: course.id } })
+                }
                 className="flex h-12 flex-[1.6] items-center justify-center gap-1.5 rounded-full bg-gold-gradient text-sm font-bold text-gold-foreground shadow-soft"
               >
                 <Play className="size-4 fill-current" /> 开始小测
@@ -270,10 +308,7 @@ function CourseDetail() {
               <p className="text-center text-[10px] text-muted-foreground">
                 <Clock className="mr-1 inline size-3" /> 该课程小测准备中，先看看其他课程吧
               </p>
-              <Link
-                to="/study"
-                className="text-brand text-xs font-medium"
-              >
+              <Link to="/study" className="text-brand text-xs font-medium">
                 返回学习列表
               </Link>
             </div>

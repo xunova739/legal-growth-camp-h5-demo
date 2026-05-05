@@ -28,8 +28,14 @@ export function TabBar() {
                 {isMiddle && (
                   <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-1.5 rounded-full bg-gold" />
                 )}
-                <Icon className={`size-5 ${active ? "stroke-[2.5]" : ""} ${isMiddle && !active ? "text-gold" : ""}`} />
-                <span className={`${active ? "font-semibold" : ""} ${isMiddle && !active ? "font-medium text-gold" : ""}`}>{label}</span>
+                <Icon
+                  className={`size-5 ${active ? "stroke-[2.5]" : ""} ${isMiddle && !active ? "text-gold" : ""}`}
+                />
+                <span
+                  className={`${active ? "font-semibold" : ""} ${isMiddle && !active ? "font-medium text-gold" : ""}`}
+                >
+                  {label}
+                </span>
               </Link>
             </li>
           );

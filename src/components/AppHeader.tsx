@@ -30,7 +30,9 @@ export function AppHeader({
       >
         <ChevronLeft className="size-5" />
       </button>
-      <h1 className={`text-base font-semibold ${isBrand ? "text-white" : "text-foreground"}`}>{title}</h1>
+      <h1 className={`text-base font-semibold ${isBrand ? "text-white" : "text-foreground"}`}>
+        {title}
+      </h1>
       <div className="flex min-w-9 items-center justify-end">{right}</div>
     </header>
   );

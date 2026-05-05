@@ -38,11 +38,14 @@ PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin npm run buil
 - `docs/product/phase-1-demo-handoff.md`: 一期验收交付说明
 - `docs/product/phase-2-mvp-prd.md`: 二期 MVP 试点版 PRD
 - `docs/product/user-flow-audit.md`: 用户流程与二级页面审计
+- `docs/product/ralph-execution-lessons.md`: Ralph 执行产物提炼出的失败模式、审核经验和验证规则
 - `docs/design/phase-1-visual-design-brief.md`: 一期视觉设计稿翻译与落地说明
 - `docs/content/glm5-content-fill-guide.md`: 给 GLM 5 的内容填充指南
 - `scripts/ralph/prd.json`: Ralph 执行 PRD
 - `scripts/ralph/progress.txt`: Ralph 执行进度记录
 - `scripts/ralph/review-queues.json`: 复审队列与关闭记录
+
+原始 builder / validator / review aggregation JSON、Playwright 快照和 worker 日志属于运行产物，不放入长期仓库；可复用内容已提炼到 `docs/product/ralph-execution-lessons.md`。
 
 ## Scope
 

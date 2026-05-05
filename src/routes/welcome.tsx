@@ -13,9 +13,7 @@ export const Route = createFileRoute("/welcome")({
   component: WelcomePage,
 });
 
-const FUTURE_ADULT_ENTRIES = [
-  { id: "teacher", label: "老师入口" },
-] as const;
+const FUTURE_ADULT_ENTRIES = [{ id: "teacher", label: "老师入口" }] as const;
 
 function WelcomePage() {
   const navigate = useNavigate();
@@ -50,8 +48,20 @@ function WelcomePage() {
               <p className="text-xs text-brand-deep/80">和蓝小秦、粉小漫一起，点亮法治知识</p>
             </div>
             <div className="flex items-end -space-x-3">
-              <img src={blueIp} alt="蓝小秦" width={1024} height={1024} className="size-28 object-contain drop-shadow-xl" />
-              <img src={pinkIp} alt="粉小漫" width={1024} height={1024} className="size-28 object-contain drop-shadow-xl" />
+              <img
+                src={blueIp}
+                alt="蓝小秦"
+                width={1024}
+                height={1024}
+                className="size-28 object-contain drop-shadow-xl"
+              />
+              <img
+                src={pinkIp}
+                alt="粉小漫"
+                width={1024}
+                height={1024}
+                className="size-28 object-contain drop-shadow-xl"
+              />
             </div>
           </div>
         </div>
@@ -114,7 +124,9 @@ function WelcomePage() {
               确认身份，进入成长营
               <ArrowRight className="size-5" />
             </button>
-            <p className="mt-2 text-center text-[11px] text-muted-foreground">可在「我的-设置」中重新切换</p>
+            <p className="mt-2 text-center text-[11px] text-muted-foreground">
+              可在「我的-设置」中重新切换
+            </p>
           </div>
         </div>
       </div>

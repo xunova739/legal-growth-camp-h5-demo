@@ -19,7 +19,17 @@ import { getCoursesByAge, getCourseById } from "@/lib/content-service";
 import blueIp from "@/assets/ip/blue-xiaoqin.png";
 import pinkIp from "@/assets/ip/pink-xiaoman.png";
 import bannerCoast from "@/assets/scenes/banner-coast.jpg";
-import { Settings, Calendar, ChevronRight, BookOpen, Headphones, NotebookPen, GraduationCap, Loader2, AlertTriangle } from "lucide-react";
+import {
+  Settings,
+  Calendar,
+  ChevronRight,
+  BookOpen,
+  Headphones,
+  NotebookPen,
+  GraduationCap,
+  Loader2,
+  AlertTriangle,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import type { AgeGroup } from "@/lib/content-types";
 
@@ -76,7 +86,7 @@ function ProfilePage() {
 
       // 计算完成的课程数
       const completedCourses = Object.values(progress.courseProgress).filter(
-        (cp) => cp.status === "completed"
+        (cp) => cp.status === "completed",
       ).length;
 
       // 计算完成的小测数和平均正确率
@@ -93,7 +103,8 @@ function ProfilePage() {
       const completedQuizzes = allAttempts.length;
       const totalCorrect = allAttempts.reduce((sum, a) => sum + a.correct, 0);
       const totalQuestions = allAttempts.reduce((sum, a) => sum + a.total, 0);
-      const avgAccuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+      const avgAccuracy =
+        totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
 
       setProgressData({
         points: getPoints(age),
@@ -139,7 +150,9 @@ function ProfilePage() {
         <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
           <AlertTriangle className="size-12 text-muted-foreground/50" />
           <p className="mt-4 text-base font-medium text-foreground">数据加载遇到问题</p>
-          <p className="mt-2 text-sm text-muted-foreground">本地数据可能已损坏，请尝试清除数据重新开始</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            本地数据可能已损坏，请尝试清除数据重新开始
+          </p>
           <button
             onClick={() => {
               clearProfile();
@@ -160,14 +173,24 @@ function ProfilePage() {
     <PhoneFrame>
       {/* 顶部 hero */}
       <header className="relative overflow-hidden bg-brand-gradient pb-6 text-brand-foreground">
-        <img src={bannerCoast} alt="" width={1536} height={640} className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img
+          src={bannerCoast}
+          alt=""
+          width={1536}
+          height={640}
+          className="absolute inset-0 h-full w-full object-cover opacity-40"
+        />
         <div className="relative px-4 pt-4">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex size-14 items-center justify-center rounded-full bg-white text-2xl">👦</div>
+              <div className="flex size-14 items-center justify-center rounded-full bg-white text-2xl">
+                👦
+              </div>
               <div>
                 <p className="text-base font-bold">{p.nickname}</p>
-                <span className="mt-0.5 inline-block rounded-full bg-gold-gradient px-2 py-0.5 text-[10px] font-bold text-gold-foreground">⭐ Lv.{p.level}</span>
+                <span className="mt-0.5 inline-block rounded-full bg-gold-gradient px-2 py-0.5 text-[10px] font-bold text-gold-foreground">
+                  ⭐ Lv.{p.level}
+                </span>
               </div>
             </div>
             <button
@@ -198,7 +221,9 @@ function ProfilePage() {
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-[10px] text-muted-foreground text-center">切换身份后，各身份的学习进度独立保存</p>
+              <p className="mt-2 text-[10px] text-muted-foreground text-center">
+                切换身份后，各身份的学习进度独立保存
+              </p>
             </div>
           )}
 
@@ -211,8 +236,20 @@ function ProfilePage() {
               <p className="mt-1 text-[11px] text-white/85">记录成长，见证每一次进步</p>
             </div>
             <div className="flex items-end -space-x-2">
-              <img src={blueIp} alt="" width={1024} height={1024} className="size-20 object-contain drop-shadow" />
-              <img src={pinkIp} alt="" width={1024} height={1024} className="size-20 object-contain drop-shadow" />
+              <img
+                src={blueIp}
+                alt=""
+                width={1024}
+                height={1024}
+                className="size-20 object-contain drop-shadow"
+              />
+              <img
+                src={pinkIp}
+                alt=""
+                width={1024}
+                height={1024}
+                className="size-20 object-contain drop-shadow"
+              />
             </div>
           </div>
 
@@ -251,10 +288,33 @@ function ProfilePage() {
       <section className="px-4 pt-5">
         <h2 className="mb-2 text-sm font-bold text-foreground">📊 我的数据</h2>
         <div className="grid grid-cols-4 gap-2 rounded-2xl bg-card p-3 shadow-card">
-          <DataStat icon="📅" label="学习天数" value={`${progressData.studiedDays}`} unit="天" sub="累计" />
-          <DataStat icon="📘" label="已学课程" value={`${progressData.completedCourses}`} unit="课" sub="已完成" />
-          <DataStat icon="📝" label="完成小测" value={`${progressData.completedQuizzes}`} unit="次" sub="累计" />
-          <DataStat icon="✅" label="正确率" value={`${progressData.avgAccuracy}%`} sub="平均正确率" />
+          <DataStat
+            icon="📅"
+            label="学习天数"
+            value={`${progressData.studiedDays}`}
+            unit="天"
+            sub="累计"
+          />
+          <DataStat
+            icon="📘"
+            label="已学课程"
+            value={`${progressData.completedCourses}`}
+            unit="课"
+            sub="已完成"
+          />
+          <DataStat
+            icon="📝"
+            label="完成小测"
+            value={`${progressData.completedQuizzes}`}
+            unit="次"
+            sub="累计"
+          />
+          <DataStat
+            icon="✅"
+            label="正确率"
+            value={`${progressData.avgAccuracy}%`}
+            sub="平均正确率"
+          />
         </div>
       </section>
 
@@ -262,10 +322,27 @@ function ProfilePage() {
       <section className="px-4 pt-5">
         <h2 className="mb-2 text-sm font-bold text-foreground">💙 更多服务</h2>
         <div className="space-y-2">
-          <ServiceItem icon={<NotebookPen className="size-4" />} title="错题本" desc="查看错题与解析" />
-          <ServiceItem icon={<BookOpen className="size-4" />} title="成长手册" desc="记录点滴，留下足迹" />
-          <ServiceItem icon={<Headphones className="size-4" />} title="帮助与设置" desc="使用帮助与账号设置" />
-          <ServiceItem icon={<GraduationCap className="size-4" />} title="老师入口" desc="即将上线" soon />
+          <ServiceItem
+            icon={<NotebookPen className="size-4" />}
+            title="错题本"
+            desc="查看错题与解析"
+          />
+          <ServiceItem
+            icon={<BookOpen className="size-4" />}
+            title="成长手册"
+            desc="记录点滴，留下足迹"
+          />
+          <ServiceItem
+            icon={<Headphones className="size-4" />}
+            title="帮助与设置"
+            desc="使用帮助与账号设置"
+          />
+          <ServiceItem
+            icon={<GraduationCap className="size-4" />}
+            title="老师入口"
+            desc="即将上线"
+            soon
+          />
         </div>
       </section>
 
@@ -295,29 +372,57 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function DataStat({ icon, label, value, unit, sub }: { icon: string; label: string; value: string; unit?: string; sub?: string }) {
+function DataStat({
+  icon,
+  label,
+  value,
+  unit,
+  sub,
+}: {
+  icon: string;
+  label: string;
+  value: string;
+  unit?: string;
+  sub?: string;
+}) {
   return (
     <div className="text-center">
       <div className="text-base">{icon}</div>
       <p className="text-[10px] text-muted-foreground">{label}</p>
       <p className="text-sm font-extrabold text-brand-deep">
         {value}
-        {unit && <span className="ml-0.5 text-[10px] font-normal text-muted-foreground">{unit}</span>}
+        {unit && (
+          <span className="ml-0.5 text-[10px] font-normal text-muted-foreground">{unit}</span>
+        )}
       </p>
       {sub && <p className="text-[9px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }
 
-function ServiceItem({ icon, title, desc, soon }: { icon: React.ReactNode; title: string; desc: string; soon?: boolean }) {
+function ServiceItem({
+  icon,
+  title,
+  desc,
+  soon,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+  soon?: boolean;
+}) {
   return (
     <div className="flex items-center gap-3 rounded-2xl bg-card p-3 shadow-card">
-      <div className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">{icon}</div>
+      <div className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+        {icon}
+      </div>
       <div className="flex-1">
         <div className="flex items-center gap-2">
           <p className="text-sm font-semibold text-foreground">{title}</p>
           {soon && (
-            <span className="rounded-full bg-gold-soft px-1.5 py-0.5 text-[10px] font-medium text-gold-foreground">即将上线</span>
+            <span className="rounded-full bg-gold-soft px-1.5 py-0.5 text-[10px] font-medium text-gold-foreground">
+              即将上线
+            </span>
           )}
         </div>
         <p className="text-[11px] text-muted-foreground">{desc}</p>

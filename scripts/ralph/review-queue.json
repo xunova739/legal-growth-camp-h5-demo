@@ -1,0 +1,181 @@
+{
+  "active_story_id": "US-007",
+  "updated_at": "2026-05-05T08:46:34.045Z",
+  "builder_summary": "Fixed RI-007-07 (migration replay) and RI-007-08 (invalid age crash). Added RESET_MARKER_KEY to prevent migration replay after resetDemoData, and isAgeGroup guard to validate oldProfile.age. All static gates pass (typecheck, prettier, eslint). Runtime probe confirms: (1) invalid age defaults to primary without crash, (2) resetDemoData prevents data resurrection.",
+  "validator_summary": "Resolved by later review-queues reconciliation; no builder-actionable US-007 review items remain.",
+  "aggregation_status": "resolved",
+  "aggregation_source_result_ids": [
+    "US-007-validator-a1-20260503055211-af4987c2",
+    "US-007-validator-a1-20260503075422-cc1c89ca",
+    "US-007-async-validator-US-007-a1-20260503083015-f730030e",
+    "US-007-async-validator-US-007-a1-20260503151532-817be2ed",
+    "US-007-async-validator-US-007-a1-20260503153110-f55a4ece"
+  ],
+  "items": [
+    {
+      "id": "RI-007-01",
+      "file": "src/lib/progress-service.ts",
+      "line": 180,
+      "problem": "getAgeGroupProgress 返回 store 内部对象的直接引用，caller 若直接 mutate 会导致未持久化的数据变更",
+      "evidence": "code-reviewer agent 分析：profile.tsx:72-111, home.tsx:53-58, growth.tsx:48 等调用者获得 live object reference，若执行 progress.points += 10 等操作只在内存中生效",
+      "fix_direction": "返回 shallow copy：`return { ...store.ageGroups[age] } ?? { ...DEFAULT_AGE_GROUP_PROGRESS }` 或标注返回类型为 `Readonly<AgeGroupProgress>`",
+      "acceptance_check": "修复后 caller 无法直接 mutate 返回值，必须通过 service API (awardRewards, updateCourseProgress 等) 才能持久化变更",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-validator-a1-20260503055211-af4987c2"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-02",
+      "file": "src/lib/progress-service.ts",
+      "line": 400,
+      "problem": "resetDemoData 删除 PROFILE_KEY (fzcyy.profile.v1)，会破坏用户 nickname 和 level 数据",
+      "evidence": "PROFILE_KEY 包含用户昵称和等级，storage.ts 管理这些字段。resetDemoData 只应重置进度数据，不应删除 profile",
+      "fix_direction": "移除 `localStorage.removeItem(PROFILE_KEY)` 行，让 caller 决定是否同时清除 profile",
+      "acceptance_check": "resetDemoData 后用户昵称和等级仍保留在 storage 中",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-validator-a1-20260503055211-af4987c2"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-03",
+      "file": "src/lib/progress-service.ts",
+      "line": 131,
+      "problem": "migrateFromOldProfile 忽略旧 profile 中的未知字段无警告，若旧数据包含 quizAttempts/favorites 等扩展字段会静默丢失",
+      "evidence": "当前旧 profile 类型只有 flat fields (nickname, age, level, points, streak, studied, badges, certProgress)，若后续扩展会丢失数据",
+      "fix_direction": "添加未知字段检测和 console.warn：`const knownFields = ['age', 'points', 'streak', 'studied', 'badges', 'certProgress']; const unknownFields = Object.keys(oldProfile).filter(k => !knownFields.includes(k)); if (unknownFields.length > 0) console.warn('progress-service: un-migrated profile fields:', unknownFields);`",
+      "acceptance_check": "若旧 profile 包含 quizAttempts 等未知字段，迁移时 console.warn 输出警告",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-validator-a1-20260503055211-af4987c2"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-04",
+      "file": "src/lib/storage.ts",
+      "line": 1,
+      "problem": "storage.ts 从 mock-data 导入 AgeGroup，progress-service.ts 从 content-types 导入，导入源不一致",
+      "evidence": "两处导入类型当前相同 (`\"primary\" | \"junior\" | \"senior\" | \"college\"`)，但若任一源 diverge 会导致 runtime type mismatch",
+      "fix_direction": "统一导入源：storage.ts 改为从 content-types 导入 AgeGroup",
+      "acceptance_check": "storage.ts 和 progress-service.ts 都从 content-types 导入 AgeGroup",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-validator-a1-20260503055211-af4987c2"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-05",
+      "file": "src/lib/progress-service.ts",
+      "line": 199,
+      "problem": "updateCourseProgress 函数实现完整但未导出，外部路由无法调用",
+      "evidence": "study.$courseId.tsx 等路由需要更新课程进度，但无法 import 此函数",
+      "fix_direction": "在 line 199 添加 export：`export function updateCourseProgress(...)`",
+      "acceptance_check": "study.$courseId.tsx 可以 import 并调用 updateCourseProgress",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-validator-a1-20260503055211-af4987c2"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-06",
+      "file": "src/lib/progress-service.ts",
+      "line": 190,
+      "problem": "shallow copy 无法隔离嵌套对象，外部代码可绕过 saveStore 直接 mutate store 数据",
+      "evidence": "实测：修改 shallow copy 后的 courseProgress[courseId].status 会影响原 store 中的对应对象。original.courseProgress.c1.status 从 'in_progress' 变成 'completed'。quizAttempts[courseId][] 数组内的对象也是共享引用。",
+      "fix_direction": "使用 deep copy 或结构化克隆：return structuredClone(data) 或手动深拷贝 courseProgress/quizAttempts 的嵌套对象。注意 quizAttempts[courseId] 是数组，数组内元素也需要 clone。",
+      "acceptance_check": "运行测试脚本，验证 mutate shallow copy 后原 store 数据不变",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-validator-a1-20260503075422-cc1c89ca"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-FORMAT-01",
+      "severity": "low",
+      "file": "src/lib/progress-service.ts",
+      "line": 81,
+      "problem": "The changed progress service does not pass the repository formatter/lint gate.",
+      "evidence": "Focused ESLint reports Prettier errors at src/lib/progress-service.ts lines 81-85, 145, 216, 230, 332, and EOF line 432. `npx prettier --check src/lib/progress-service.ts src/lib/storage.ts` also fails on src/lib/progress-service.ts.",
+      "fix_direction": "Run Prettier on src/lib/progress-service.ts or apply only the formatter changes. Keep the verified behavior unchanged.",
+      "acceptance_check": "Re-run `npx eslint src/lib/progress-service.ts src/lib/storage.ts`, `npx prettier --check src/lib/progress-service.ts src/lib/storage.ts`, and `bun tsc --noEmit`; all should pass.",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-async-validator-US-007-a1-20260503083015-f730030e"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-07",
+      "severity": "medium",
+      "file": "src/lib/progress-service.ts",
+      "line": 424,
+      "problem": "resetDemoData removes fzcyy.progress.v2 but the next progress-service read migrates progress-bearing fields back from preserved fzcyy.profile.v1, so demo progress is not actually reset.",
+      "evidence": "Runtime probe: old profile points=77/badges=3 migrated, awardRewards raised points to 87, resetDemoData removed PROGRESS_KEY, then getPoints('primary') returned 77 and getEarnedBadges('primary') returned [\"b1\",\"b2\",\"b3\"]. getOrCreateStore calls migrateFromOldProfile whenever PROGRESS_KEY is missing.",
+      "fix_direction": "Keep preserving nickname/level/profile ownership, but prevent reset replay. For example, resetDemoData can write a fresh v2 ProgressStore directly without running old-profile migration, or migration can be skipped after an explicit progress reset marker. Do not reintroduce PROFILE_KEY deletion as the fix.",
+      "acceptance_check": "Seed fzcyy.profile.v1 with age primary, points/streak/studied/badges/certProgress; trigger migration; call resetDemoData; then call getPoints/getEarnedBadges/getCertProgress. They should return fresh progress defaults while nickname/level remain available from storage.ts.",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-async-validator-US-007-a1-20260503151532-817be2ed"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    },
+    {
+      "id": "RI-007-08",
+      "severity": "medium",
+      "file": "src/lib/progress-service.ts",
+      "line": 161,
+      "problem": "Old profile migration casts oldProfile.age directly to AgeGroup without validation, allowing malformed legacy localStorage to persist an invalid currentAgeGroup and crash core helpers.",
+      "evidence": "Runtime probe with fzcyy.profile.v1 age='unknown-age': getCurrentAgeGroup() returned 'unknown-age'; getPoints() threw `undefined is not an object (evaluating 'store.ageGroups[targetAge].points')`; updateCourseProgress() threw on `ageProgress.courseProgress`.",
+      "fix_direction": "Add an isAgeGroup guard for oldProfile.age. If invalid, default to primary or skip migration for that field, and ensure helpers normalize or create missing ageGroup buckets before dereferencing store.ageGroups[targetAge].",
+      "acceptance_check": "Seed fzcyy.profile.v1 with an invalid age value, then call getCurrentAgeGroup, getPoints, getCurrentProgress, updateCourseProgress, and saveQuizAttempt for valid ages. None should throw, and the saved store should contain only primary/junior/senior/college keys.",
+      "story_id": "US-007",
+      "status": "fixed",
+      "source_result_ids": [
+        "US-007-async-validator-US-007-a1-20260503151532-817be2ed"
+      ],
+      "aggregation_reason": "kept by deterministic aggregation",
+      "resolved": true,
+      "resolved_at": "2026-05-05T08:46:34.045Z",
+      "resolution": "Resolved by later US-007 builder pass and review-queues reconciliation: structuredClone deep copy, profile-preserving reset, unknown-field warning, unified AgeGroup import, exported updateCourseProgress, Prettier formatting, reset marker, and isAgeGroup guard."
+    }
+  ]
+}

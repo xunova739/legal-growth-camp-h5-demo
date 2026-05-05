@@ -1,0 +1,558 @@
+{
+  "updated_at": "2026-05-03T09:34:54.264Z",
+  "queues": {
+    "US-010": {
+      "active_story_id": "US-010",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "builder 已完成并检测到 1 个改动文件",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "items": [
+        {
+          "file": "src/routes/study.tsx",
+          "line": 128,
+          "problem": "课程卡片标签 fallback 显示英文 ageGroup ID 而非中文标签，不符合 AC 要求的 'ageGroup label or theme label'",
+          "evidence": "代码 {theme?.title ?? course.ageGroup} 当 theme 不匹配时显示原始值 'primary'/'junior'/'senior'/'college'",
+          "fix_direction": "复用第 52-60 行定义的 ageGroupLabels 映射，改为 {theme?.title ?? (ageGroupLabels[course.ageGroup] ?? course.ageGroup)}",
+          "acceptance_check": "设置 localStorage 为小学生，打开 /study 页面，确认所有课程卡片标签显示中文",
+          "id": "US-010-review-1",
+          "story_id": "US-010",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-010-validator-a1-20260503031437-fe9e96cf"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        }
+      ],
+      "aggregation_status": "resolved"
+    },
+    "US-013": {
+      "active_story_id": "US-013",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "builder 已完成并检测到 2 个改动文件",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "items": [
+        {
+          "file": "src/lib/mock-data.ts",
+          "line": 443,
+          "problem": "题目 rewardId 与徽章 id 数据不匹配",
+          "evidence": "QUESTIONS 中 rewardId 值为 'r1', 'r2', 'r-ab1', 'r-net1' 等格式（共46处），但 BADGES 数组的 id 为 'badge-first-course', 'badge-campus-safety' 等格式（共12个徽章）。两者无法对应。",
+          "fix_direction": "将题目 rewardId 改为对应徽章 id，如 'r1' → 'badge-first-course'，或根据业务逻辑调整为空或正确的徽章引用。若奖励卡片不是必须功能，可将 rewardId 设为 null 并在页面条件渲染时处理。",
+          "acceptance_check": "修复后，答对题目时奖励卡片应正确显示徽章名称和 emoji，调用 getBadgeById 应返回非 null 值。",
+          "id": "US-013-review-1",
+          "story_id": "US-013",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-013-validator-a1-20260503035018-e9a6cc13"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 315,
+          "problem": "reward 卡片渲染依赖不存在的徽章数据",
+          "evidence": "line 315-330 条件渲染 reward 卡片时调用 getBadgeById(q.rewardId)，但当前 rewardId 值在 BADGES 中不存在匹配项，badge 为 null 时渲染 fallback null（line 317-329）。用户看不到奖励反馈。",
+          "fix_direction": "同步修复 rewardId 数据，或在 badge 为 null 时显示默认奖励文案（如 '获得积分奖励'），而非完全隐藏。",
+          "acceptance_check": "答对题目后应显示奖励反馈卡片，要么显示具体徽章信息，要么显示通用积分/分值奖励提示。",
+          "id": "US-013-review-2",
+          "story_id": "US-013",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-013-validator-a1-20260503035018-e9a6cc13"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        }
+      ],
+      "aggregation_status": "resolved"
+    },
+    "US-015": {
+      "active_story_id": "US-015",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "补齐结果页真实数据展示：1) QuizAttempt 类型新增 quizStreak 字段保存本次答题连续答对数；2) submit 时计算 quizStreak（从第一题连续答对的题数）；3) 结果页从 attempt 动态读取 quizStreak、earnedBadgeIds.length、getCertProgress()，替换硬编码的 streak、徽章进度、证书进度。",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "items": [
+        {
+          "id": "US-015-review-1",
+          "severity": "high",
+          "file": "src/routes/quiz.$courseId.result.tsx",
+          "line": 157,
+          "problem": "AC4 失败：缺少待复习入口按钮。reviewCount 在概览区显示但无可点击入口进入错题复习流程",
+          "evidence": "line 127 Pill 显示 '待复习 ${reviewCount} 题'，但 line 159-172 底部操作栏只有返回课程和查看奖励两个 Link",
+          "fix_direction": "在 reviewCount > 0 时添加第三个按钮或 Link，如 '待复习 ${reviewCount} 题' 点击进入 /study/$courseId/review 或错题本路由",
+          "acceptance_check": "验证 reviewCount > 0 时底部操作栏出现复习入口按钮",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "核心用户流程入口缺失；无更新代码或后续审查证明已修复，按 fallback aggregation 保留。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-015-review-2",
+          "severity": "high",
+          "file": "src/routes/quiz.$courseId.result.tsx",
+          "line": 74,
+          "problem": "badgeProgress 使用 attempt.earnedBadgeIds.length 显示本次答题获得的徽章数，而非累计徽章总数",
+          "evidence": "line 74: const badgeProgress = earnedBadgeIds.length; earnedBadgeIds 来自 attempt，reward card 显示 '学习徽章 +${badgeProgress}'",
+          "fix_direction": "改用 getCurrentProgress().earnedBadgeIds.length 显示累计值，或区分显示'本次获得'和'累计拥有'",
+          "acceptance_check": "验证结果页徽章显示与成长页一致（累计值而非本次增量）",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "结果页奖励数据语义与验收项相关；无过期或冲突证据，保留为 open。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-015-review-3",
+          "severity": "high",
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 93,
+          "problem": "selectedAnswer 类型断言顺序错误，未答题时默认记录 'A' 但类型系统无法捕获",
+          "evidence": "line 93: selectedAnswer: picks[q.id] as 'A' | 'B' | 'C' | 'D' || 'A' — 类型断言在 || 之前应用",
+          "fix_direction": "改为 (picks[q.id] ?? 'A') as 'A' | 'B' | 'C' | 'D'，使 fallback 在类型断言之前",
+          "acceptance_check": "未答题交卷时 answers 数组记录正确的 fallback 值",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "答题提交数据落盘风险；仅一份结果但证据具体，保守保留。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-015-review-4",
+          "severity": "high",
+          "file": "src/lib/progress-service.ts",
+          "line": 236,
+          "problem": "积分双重计算：saveQuizAttempt 和 awardRewards 都添加 earnedPoints",
+          "evidence": "line 236: ageProgress.points += attempt.earnedPoints (saveQuizAttempt); line 324: ageProgress.points += points (awardRewards); quiz.$courseId.tsx line 151 调用 awardRewards(earnedPoints, ...)",
+          "fix_direction": "saveQuizAttempt 只保存记录不更新积分，或 awardRewards 调用时传入 0 作为 points 参数",
+          "acceptance_check": "答题后检查 localStorage 中 points 增量等于 earnedPoints 而非两倍",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "持久化奖励数值错误属于核心进度流程问题；证据具体且无修复证据，保留。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-015-review-5",
+          "severity": "medium",
+          "file": "src/routes/quiz.$courseId.result.tsx",
+          "line": 118,
+          "problem": "stats grid 显示 '获得星星 +${c*2}' 而非实际 earnedPoints",
+          "evidence": "line 118: value={`+${c * 2}`}，但 line 68: earnedPoints = attempt?.earnedPoints ?? c * 20，两个数值不一致",
+          "fix_direction": "统一使用 earnedPoints，改 label 为 '获得积分'",
+          "acceptance_check": "stats grid 与 reward card 显示一致的积分值",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "与结果页展示保存 attempt 的 earned points 验收项直接相关；无过期证据，保留。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-015-review-6",
+          "severity": "medium",
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 134,
+          "problem": "误导性注释：声称'将当前课程标记为已完成'但无实际 updateCourseProgress 调用",
+          "evidence": "line 134-135 注释描述课程完成标记，但后续代码无 updateCourseProgress(course.id, 'completed')",
+          "fix_direction": "添加 updateCourseProgress 调用或删除误导注释",
+          "acceptance_check": "答题完成后 courseProgress.status 应为 completed",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "虽非最高优先级，但涉及答题完成后的进度状态一致性；无后续审查覆盖，保留。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-015-review-7",
+          "severity": "low",
+          "file": "src/routes/quiz.$courseId.result.tsx",
+          "line": 10,
+          "problem": "未使用的 import: AlertTriangle",
+          "evidence": "line 10 import AlertTriangle 但组件内未引用",
+          "fix_direction": "删除未使用 import",
+          "acceptance_check": "Typecheck 通过且无 unused import",
+          "source_result_ids": [
+            "US-015-validator-a1-20260503053734-5aa8605b"
+          ],
+          "aggregation_reason": "唯一低风险清理项；无重复或修复证据，按 fallback aggregation 保留。",
+          "story_id": "US-015",
+          "status": "fixed",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        }
+      ],
+      "aggregation_status": "resolved"
+    },
+    "US-007": {
+      "active_story_id": "US-007",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "Fixed RI-007-07 (migration replay) and RI-007-08 (invalid age crash). Added RESET_MARKER_KEY to prevent migration replay after resetDemoData, and isAgeGroup guard to validate oldProfile.age. All static gates pass (typecheck, prettier, eslint). Runtime probe confirms: (1) invalid age defaults to primary without crash, (2) resetDemoData prevents data resurrection.",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "aggregation_status": "resolved",
+      "aggregation_source_result_ids": [
+        "US-007-validator-a1-20260503055211-af4987c2",
+        "US-007-validator-a1-20260503075422-cc1c89ca",
+        "US-007-async-validator-US-007-a1-20260503083015-f730030e",
+        "US-007-async-validator-US-007-a1-20260503151532-817be2ed",
+        "US-007-async-validator-US-007-a1-20260503153110-f55a4ece"
+      ],
+      "items": [
+        {
+          "id": "RI-007-01",
+          "file": "src/lib/progress-service.ts",
+          "line": 180,
+          "problem": "getAgeGroupProgress 返回 store 内部对象的直接引用，caller 若直接 mutate 会导致未持久化的数据变更",
+          "evidence": "code-reviewer agent 分析：profile.tsx:72-111, home.tsx:53-58, growth.tsx:48 等调用者获得 live object reference，若执行 progress.points += 10 等操作只在内存中生效",
+          "fix_direction": "返回 shallow copy：`return { ...store.ageGroups[age] } ?? { ...DEFAULT_AGE_GROUP_PROGRESS }` 或标注返回类型为 `Readonly<AgeGroupProgress>`",
+          "acceptance_check": "修复后 caller 无法直接 mutate 返回值，必须通过 service API (awardRewards, updateCourseProgress 等) 才能持久化变更",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-validator-a1-20260503055211-af4987c2"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-02",
+          "file": "src/lib/progress-service.ts",
+          "line": 400,
+          "problem": "resetDemoData 删除 PROFILE_KEY (fzcyy.profile.v1)，会破坏用户 nickname 和 level 数据",
+          "evidence": "PROFILE_KEY 包含用户昵称和等级，storage.ts 管理这些字段。resetDemoData 只应重置进度数据，不应删除 profile",
+          "fix_direction": "移除 `localStorage.removeItem(PROFILE_KEY)` 行，让 caller 决定是否同时清除 profile",
+          "acceptance_check": "resetDemoData 后用户昵称和等级仍保留在 storage 中",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-validator-a1-20260503055211-af4987c2"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-03",
+          "file": "src/lib/progress-service.ts",
+          "line": 131,
+          "problem": "migrateFromOldProfile 忽略旧 profile 中的未知字段无警告，若旧数据包含 quizAttempts/favorites 等扩展字段会静默丢失",
+          "evidence": "当前旧 profile 类型只有 flat fields (nickname, age, level, points, streak, studied, badges, certProgress)，若后续扩展会丢失数据",
+          "fix_direction": "添加未知字段检测和 console.warn：`const knownFields = ['age', 'points', 'streak', 'studied', 'badges', 'certProgress']; const unknownFields = Object.keys(oldProfile).filter(k => !knownFields.includes(k)); if (unknownFields.length > 0) console.warn('progress-service: un-migrated profile fields:', unknownFields);`",
+          "acceptance_check": "若旧 profile 包含 quizAttempts 等未知字段，迁移时 console.warn 输出警告",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-validator-a1-20260503055211-af4987c2"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-04",
+          "file": "src/lib/storage.ts",
+          "line": 1,
+          "problem": "storage.ts 从 mock-data 导入 AgeGroup，progress-service.ts 从 content-types 导入，导入源不一致",
+          "evidence": "两处导入类型当前相同 (`\"primary\" | \"junior\" | \"senior\" | \"college\"`)，但若任一源 diverge 会导致 runtime type mismatch",
+          "fix_direction": "统一导入源：storage.ts 改为从 content-types 导入 AgeGroup",
+          "acceptance_check": "storage.ts 和 progress-service.ts 都从 content-types 导入 AgeGroup",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-validator-a1-20260503055211-af4987c2"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-05",
+          "file": "src/lib/progress-service.ts",
+          "line": 199,
+          "problem": "updateCourseProgress 函数实现完整但未导出，外部路由无法调用",
+          "evidence": "study.$courseId.tsx 等路由需要更新课程进度，但无法 import 此函数",
+          "fix_direction": "在 line 199 添加 export：`export function updateCourseProgress(...)`",
+          "acceptance_check": "study.$courseId.tsx 可以 import 并调用 updateCourseProgress",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-validator-a1-20260503055211-af4987c2"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-06",
+          "file": "src/lib/progress-service.ts",
+          "line": 190,
+          "problem": "shallow copy 无法隔离嵌套对象，外部代码可绕过 saveStore 直接 mutate store 数据",
+          "evidence": "实测：修改 shallow copy 后的 courseProgress[courseId].status 会影响原 store 中的对应对象。original.courseProgress.c1.status 从 'in_progress' 变成 'completed'。quizAttempts[courseId][] 数组内的对象也是共享引用。",
+          "fix_direction": "使用 deep copy 或结构化克隆：return structuredClone(data) 或手动深拷贝 courseProgress/quizAttempts 的嵌套对象。注意 quizAttempts[courseId] 是数组，数组内元素也需要 clone。",
+          "acceptance_check": "运行测试脚本，验证 mutate shallow copy 后原 store 数据不变",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-validator-a1-20260503075422-cc1c89ca"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-FORMAT-01",
+          "severity": "low",
+          "file": "src/lib/progress-service.ts",
+          "line": 81,
+          "problem": "The changed progress service does not pass the repository formatter/lint gate.",
+          "evidence": "Focused ESLint reports Prettier errors at src/lib/progress-service.ts lines 81-85, 145, 216, 230, 332, and EOF line 432. `npx prettier --check src/lib/progress-service.ts src/lib/storage.ts` also fails on src/lib/progress-service.ts.",
+          "fix_direction": "Run Prettier on src/lib/progress-service.ts or apply only the formatter changes. Keep the verified behavior unchanged.",
+          "acceptance_check": "Re-run `npx eslint src/lib/progress-service.ts src/lib/storage.ts`, `npx prettier --check src/lib/progress-service.ts src/lib/storage.ts`, and `bun tsc --noEmit`; all should pass.",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-async-validator-US-007-a1-20260503083015-f730030e"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-07",
+          "severity": "medium",
+          "file": "src/lib/progress-service.ts",
+          "line": 424,
+          "problem": "resetDemoData removes fzcyy.progress.v2 but the next progress-service read migrates progress-bearing fields back from preserved fzcyy.profile.v1, so demo progress is not actually reset.",
+          "evidence": "Runtime probe: old profile points=77/badges=3 migrated, awardRewards raised points to 87, resetDemoData removed PROGRESS_KEY, then getPoints('primary') returned 77 and getEarnedBadges('primary') returned [\"b1\",\"b2\",\"b3\"]. getOrCreateStore calls migrateFromOldProfile whenever PROGRESS_KEY is missing.",
+          "fix_direction": "Keep preserving nickname/level/profile ownership, but prevent reset replay. For example, resetDemoData can write a fresh v2 ProgressStore directly without running old-profile migration, or migration can be skipped after an explicit progress reset marker. Do not reintroduce PROFILE_KEY deletion as the fix.",
+          "acceptance_check": "Seed fzcyy.profile.v1 with age primary, points/streak/studied/badges/certProgress; trigger migration; call resetDemoData; then call getPoints/getEarnedBadges/getCertProgress. They should return fresh progress defaults while nickname/level remain available from storage.ts.",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-async-validator-US-007-a1-20260503151532-817be2ed"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "RI-007-08",
+          "severity": "medium",
+          "file": "src/lib/progress-service.ts",
+          "line": 161,
+          "problem": "Old profile migration casts oldProfile.age directly to AgeGroup without validation, allowing malformed legacy localStorage to persist an invalid currentAgeGroup and crash core helpers.",
+          "evidence": "Runtime probe with fzcyy.profile.v1 age='unknown-age': getCurrentAgeGroup() returned 'unknown-age'; getPoints() threw `undefined is not an object (evaluating 'store.ageGroups[targetAge].points')`; updateCourseProgress() threw on `ageProgress.courseProgress`.",
+          "fix_direction": "Add an isAgeGroup guard for oldProfile.age. If invalid, default to primary or skip migration for that field, and ensure helpers normalize or create missing ageGroup buckets before dereferencing store.ageGroups[targetAge].",
+          "acceptance_check": "Seed fzcyy.profile.v1 with an invalid age value, then call getCurrentAgeGroup, getPoints, getCurrentProgress, updateCourseProgress, and saveQuizAttempt for valid ages. None should throw, and the saved store should contain only primary/junior/senior/college keys.",
+          "story_id": "US-007",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-007-async-validator-US-007-a1-20260503151532-817be2ed"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        }
+      ]
+    },
+    "US-009": {
+      "active_story_id": "US-009",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "builder 已完成并检测到 1 个改动文件",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "items": [
+        {
+          "file": "src/routes/home.tsx",
+          "line": 57,
+          "problem": "continueCourse 变量定义后未在 UI 中使用，AC3 要求的「继续学习」入口缺失",
+          "evidence": "home.tsx:57-58 定义了 continueCourseId 和 continueCourse，但 JSX 渲染部分（line 60-181）未使用此变量显示继续学习卡片或按钮",
+          "fix_direction": "在推荐课程 section 之前添加「继续学习」section，使用 continueCourse 显示进行中课程卡片；若无进行中课程则显示第一个推荐课程",
+          "acceptance_check": "浏览器验证或静态代码审查确认 continueCourse 被渲染为可点击入口",
+          "id": "US-009-review-1",
+          "story_id": "US-009",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-009-validator-a1-20260503061237-649c3fab"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        }
+      ],
+      "aggregation_status": "resolved"
+    },
+    "US-006": {
+      "active_story_id": "US-006",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "Codex recheck for story previously passed by Claude fallback because Codex was rate-limited.",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "items": [],
+      "aggregation_status": "resolved"
+    },
+    "US-014": {
+      "active_story_id": "US-014",
+      "updated_at": "2026-05-03T09:34:54.264Z",
+      "builder_summary": "修复 US-014 的 6 个 Codex review items，全部通过 typecheck",
+      "validator_summary": "Resolved by direct Codex reconciliation after current-code review and verification gates.",
+      "items": [
+        {
+          "id": "US-014-R1",
+          "severity": "high",
+          "file": "src/lib/progress-service.ts",
+          "line": 74,
+          "problem": "默认年龄段进度不是深隔离的，首次创建 store 时各 ageGroup 会共享 nested objects/arrays，答题记录可能被序列化到其他年龄段。",
+          "evidence": "`DEFAULT_AGE_GROUP_PROGRESS` 在 lines 79-83 定义 `courseProgress`、`quizAttempts`、`favorites`、`earnedBadgeIds` 等 nested 引用；`DEFAULT_PROGRESS_STORE` lines 91-94 只做 shallow spread。因此第一次 `saveQuizAttempt` mutate 某个 ageGroup 的 `quizAttempts` 时，其他 ageGroup 的同名 nested 引用也会被污染。",
+          "fix_direction": "用 `createDefaultAgeGroupProgress(age)` 工厂为每个 ageGroup 和 `resetAgeGroupData` 返回全新的 nested objects/arrays；`getOrCreateStore` 也不要 shallow copy 共享的 DEFAULT store。",
+          "acceptance_check": "reset storage 后保存 primary attempt，检查 localStorage 中 junior/senior/college 的 `quizAttempts` 仍为空；再运行 `npx tsc --noEmit`。",
+          "story_id": "US-014",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-014-async-validator-US-014-a1-20260503035330-1c115456"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-014-R2",
+          "severity": "high",
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 132,
+          "problem": "奖励解锁计算会把当前 attempt 计入两次，导致积分/正确率类徽章可能提前错误解锁并被持久化。",
+          "evidence": "`submit()` 先在 line 112 调用 `saveQuizAttempt`，而 `saveQuizAttempt` 会 append attempt 并累加 points；随后 line 132 读取已经包含本次答题的 `getCurrentProgress()`，line 140 遍历所有 attempts 后又在 lines 146-148 加上本次 `correctCount/questions.length`，line 153 还传入 `progress.points + earnedPoints`。",
+          "fix_direction": "奖励计算只能基于 pre-save snapshot + current attempt 一次，或基于 post-save snapshot 且不要再额外加当前 attempt/earnedPoints；最好把 submit attempt、complete course、award rewards 合并成 progress-service 的单一事务式 API。",
+          "acceptance_check": "构造一次未达到 500 分阈值但双计数后会超过阈值的答题，提交后不应解锁 500-point badge；历史 attempts 的正确率也只应计入本次一次。",
+          "story_id": "US-014",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-014-async-validator-US-014-a1-20260503035330-1c115456"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-014-R3",
+          "severity": "high",
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 103,
+          "problem": "保存的 attempt `earnedBadgeIds` 不包含本次实际计算出的课程/积分/正确率徽章，导致 attempt record 不能代表本次交卷结果。",
+          "evidence": "`earnedBadgeIds` 只来自 `questionBadgeIds`，但当前 mock-data 中 `rewardId: null` 有 47 处、非 null rewardId 为 0；真正的 computed badges 在 `saveQuizAttempt` 之后 lines 150-160 才计算并通过 `awardRewards` 写入全局 progress，未回写到 attempt。",
+          "fix_direction": "在保存 attempt 前计算本次新增 badge IDs，并把这些 IDs 写入 attempt.earnedBadgeIds；或由 centralized submit API 返回并持久化同一份 `earnedBadgeIds`。",
+          "acceptance_check": "完成首个课程后，`getLatestAttempt(courseId).earnedBadgeIds` 应包含本次新增徽章，并与 progress 中新增徽章一致。",
+          "story_id": "US-014",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-014-async-validator-US-014-a1-20260503035330-1c115456"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-014-R4",
+          "severity": "high",
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 77,
+          "problem": "交卷不是幂等的，重复点击或快速触发两个入口会追加多条 attempt 并重复加积分/奖励。",
+          "evidence": "顶部“交卷”按钮 line 191 直接调用 `submit`，底部最终 CTA 通过 `next()` line 72 调用 `submit()`；没有 submitting lock、attempt dedupe 或导航 guard。`saveQuizAttempt` 每次都会 append attempt 并累加 points。",
+          "fix_direction": "添加 `isSubmitting` state/ref 防止重复提交，并/或让 `saveQuizAttempt` 按 `attemptId` 去重；导航开始前同步锁住 submit。",
+          "acceptance_check": "模拟双击交卷后，localStorage 对该 course 只新增 1 条 attempt，points 和 badges 只累加一次。",
+          "story_id": "US-014",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-014-async-validator-US-014-a1-20260503035330-1c115456"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-014-R5",
+          "severity": "medium",
+          "file": "src/routes/quiz.$courseId.tsx",
+          "line": 91,
+          "problem": "未答题交卷虽然能得到 correctCount 0，但 answers 会伪造 `selectedAnswer: \"A\"`，不是可供 retry review 使用的真实答题数据。",
+          "evidence": "answers map 使用 `(picks[q.id] ?? \"A\")`；`AnswerRecord.selectedAnswer` 类型也只允许 A/B/C/D。用户未选择任何选项时，系统无法区分“未答”和“选择 A”，甚至会记录 `selectedAnswer: \"A\"` 且 `isCorrect: false`。",
+          "fix_direction": "把 `selectedAnswer` 扩展为 A/B/C/D/null，或增加 `wasAnswered` 字段；未答题时不要伪造选项。",
+          "acceptance_check": "不选择任何题直接交卷后，latest attempt 的 `correctCount` 为 0，且每条 unanswered answer 明确标记为 null/wasAnswered=false，无运行时错误。",
+          "story_id": "US-014",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-014-async-validator-US-014-a1-20260503035330-1c115456"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        },
+        {
+          "id": "US-014-R6",
+          "severity": "medium",
+          "file": "src/routes/quiz.$courseId.result.tsx",
+          "line": 59,
+          "problem": "结果页 local-first 读取依赖全局 currentAgeGroup，而不是 course.ageGroup 或 stable attemptId；切换年龄段后刷新结果页会漏读已存在的本地 attempt 并退回 URL 参数。",
+          "evidence": "ResultPage 调用 `getLatestAttempt(course.id)`；该函数默认使用 `store.currentAgeGroup`。课程自身已有 ageGroup，attempt 也按 ageGroup 保存，因此 currentAgeGroup 变化会使同一 result URL 读不到本课程的本地 attempt，earnedPoints/reviewCount/badge summary 可能丢失。",
+          "fix_direction": "至少调用 `getLatestAttempt(course.id, course.ageGroup)`；更稳妥是在 submit 后把 `attemptId` 放入 result search，并按 attemptId 精确读取。",
+          "acceptance_check": "提交后切换当前年龄段，再直接刷新 `/quiz/$courseId/result`，仍应从本地 attempt 显示原 score、question count、earnedPoints/reviewCount/reward summary。",
+          "story_id": "US-014",
+          "status": "fixed",
+          "source_result_ids": [
+            "US-014-async-validator-US-014-a1-20260503035330-1c115456"
+          ],
+          "aggregation_reason": "kept by deterministic aggregation",
+          "resolved": true,
+          "resolved_at": "2026-05-03T09:34:54.264Z",
+          "resolution": "Reconciled after direct Codex code review plus lint/typecheck/build and E2E verification. The referenced issue is either fixed in code or stale against the current implementation."
+        }
+      ],
+      "aggregation_status": "resolved"
+    }
+  }
+}

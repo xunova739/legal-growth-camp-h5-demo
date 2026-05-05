@@ -16,6 +16,24 @@ dist-ssr
 .nitro
 *.local
 
+# Local agent/plugin/runtime caches
+.codex/plugins/
+.omc/
+.playwright-mcp/
+
+# Ralph generated runtime artifacts
+scripts/ralph/.last-branch
+scripts/ralph/run-registry.json
+scripts/ralph/chat-sessions.json
+scripts/ralph/ralph-control.json
+scripts/ralph/ralph-worker.log
+scripts/ralph/agent-jobs.json
+scripts/ralph/async-review-deliveries.json
+scripts/ralph/review-results.json
+scripts/ralph/builder-result*.json
+scripts/ralph/validator-result*.json
+scripts/ralph/review-aggregation*.json
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

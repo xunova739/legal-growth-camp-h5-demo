@@ -30,10 +30,17 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "法治成长营 · 和小秦小漫一起学法律" },
-      { name: "description", content: "面向青少年的趣味普法成长 H5：分龄课程、互动答题、勋章收集，秦皇岛海岸主题双 IP 陪伴学习。" },
+      {
+        name: "description",
+        content:
+          "面向青少年的趣味普法成长 H5：分龄课程、互动答题、勋章收集，秦皇岛海岸主题双 IP 陪伴学习。",
+      },
       { name: "author", content: "法治成长营" },
       { property: "og:title", content: "法治成长营" },
-      { property: "og:description", content: "和蓝小秦、粉小漫一起，点亮法治知识，记录每一次进步。" },
+      {
+        property: "og:description",
+        content: "和蓝小秦、粉小漫一起，点亮法治知识，记录每一次进步。",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
